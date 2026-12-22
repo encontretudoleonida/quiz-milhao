@@ -128,8 +128,11 @@
       <input type="text" id="inp-code" class="code" maxlength="4" placeholder="ABCD" autocomplete="off">
       <div class="wait" id="home-qr-note" style="display:none;padding:10px 6px 0;color:var(--dourado2);font-weight:700">📷 Você chegou pelo QR Code! Digite seu nome e toque em <b>Entrar na sala</b>.</div>
       <button class="btn sec" id="btn-join">🚪 Entrar na sala</button>
+      <button class="btn sec" id="btn-mundial">🌍 Ranking Mundial</button>
       <div class="erro" id="home-erro"></div>
       <div class="wait" id="home-wait" style="display:none"><span class="spin"></span><span id="home-wait-txt">Conectando…</span></div>
+      <div class="wait" id="banco-info" style="padding:10px 6px 0">📚 Carregando banco de perguntas…</div>
+      <div class="wait" style="padding:8px 6px 0;font-size:13px">❓ <b>Como funciona:</b> pergunta difícil vale mais (fácil 100 • média 200 • difícil 300 pts). Quanto mais rápido você acertar, mais perto do valor cheio — no último segundo, vale metade.</div>
     </div>
   </section>
 
@@ -201,6 +204,28 @@
       <span class="selo-qi" id="selo-qi" style="display:none">🧠 O QI exibido é uma <b>estimativa de brincadeira</b> — não é um teste oficial de inteligência.</span>
       <button class="btn" id="btn-again" style="display:none">🔁 Jogar de novo</button>
       <div class="wait" id="final-wait" style="display:none">Aguardando o anfitrião… ele pode iniciar uma nova partida.</div>
+      <div class="wait" id="mundial-status" style="padding-top:8px"></div>
+      <button class="btn sec" id="btn-mundial-final">🌍 Ver Ranking Mundial</button>
+      <button class="btn" id="btn-share-final">📲 Compartilhar nos Stories</button>
+      <div class="wait" id="share-status-final"></div>
+    </div>
+  </section>
+
+  <!-- RANKING MUNDIAL -->
+  <section id="scr-mundial" class="screen">
+    <div class="card">
+      <h3 class="sect" style="margin-top:2px">🌍 Ranking Mundial</h3>
+      <div class="temas" style="grid-template-columns:1fr 1fr">
+        <button class="tema sel" id="tab-mundial-pontos">🏆 Pontos</button>
+        <button class="tema" id="tab-mundial-qi">🧠 QI</button>
+      </div>
+      <div class="wait" id="mundial-load"><span class="spin"></span>Carregando o ranking…</div>
+      <div class="erro" id="mundial-erro"></div>
+      <div class="wait" id="mundial-vazio" style="display:none">Ainda não há resultados aqui. Jogue uma partida e seja o primeiro! 🎉</div>
+      <ul class="players" id="mundial-list"></ul>
+      <button class="btn" id="btn-share-mundial">📲 Compartilhar nos Stories</button>
+      <div class="wait" id="share-status-mundial"></div>
+      <button class="btn sec" id="btn-mundial-voltar">↩️ Voltar</button>
     </div>
   </section>
 
@@ -218,6 +243,13 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 "use strict";
+/* ================= RANKING MUNDIAL (Supabase) =================
+   URL do projeto + chave PÚBLICA (publishable) do Supabase. Esta chave
+   pode ficar visível no código: ela só acessa o que as políticas (RLS)
+   da tabela `resultados` liberam ao público (ler o ranking e salvar
+   resultados). NUNCA coloque aqui a chave secreta (service_role). */
+const SUPABASE_URL = 'https://stcwxrnmskswgpukkxtf.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_EM45caJRdXT5WGCDIzHaoQ_BHtHWo0h';
 /* ================= UTIL / ÁUDIO ================= */
 const $ = s => document.querySelector(s);
 let muted = false;
@@ -420,9 +452,65 @@ qi: [
  {q:"Na palavra AMOR, trocando cada letra pela SEGUINTE do alfabeto, o que obtemos?", a:"BNPS", w:["BNPT","AMPS","CNPS"], d:3}
 ]
 };
+/* ================= BANCO ONLINE (perguntas.json) =================
+   O banco efetivo começa como a cópia embutida acima (reserva). Ao abrir,
+   o jogo busca o arquivo perguntas.json ao lado do index.html (com
+   parâmetro anti-cache) e, se ele for válido, passa a usá-lo — assim o
+   banco cresce só republicando o perguntas.json, sem mexer no jogo.
+   Se a busca falhar (offline, file://, arquivo ausente), fica a reserva. */
+let BANCO = BANK;
+function contarPerguntas(b){
+  return ['historia','geografia','ciencias','esportes','cinema','qi']
+    .reduce((s,t)=> s + (b && Array.isArray(b[t]) ? b[t].length : 0), 0);
+}
+function atualizarContadorBanco(){
+  const el = $('#banco-info');
+  if(el) el.textContent = '📚 Banco com ' + contarPerguntas(BANCO) + ' perguntas';
+}
+function bancoOnlineValido(d){
+  if(!d || typeof d !== 'object' || !d.temas || typeof d.temas !== 'object') return null;
+  const temas = ['historia','geografia','ciencias','esportes','cinema'];
+  const nb = {};
+  for(const t of temas){
+    if(!Array.isArray(d.temas[t]) || !d.temas[t].length) return null;
+    nb[t] = d.temas[t];
+  }
+  if(!Array.isArray(d.qi) || !d.qi.length) return null;
+  nb.qi = d.qi;
+  for(const t of temas.concat(['qi'])){
+    for(const it of nb[t]){
+      if(!it || typeof it.q !== 'string' || !it.q.trim()
+         || typeof it.a !== 'string' || !it.a.trim()
+         || !Array.isArray(it.w) || it.w.length !== 3
+         || it.w.some(x=> typeof x !== 'string' || !x.trim())
+         || !(it.d === 1 || it.d === 2 || it.d === 3)) return null;
+    }
+  }
+  return nb;
+}
+async function carregarBancoOnline(){
+  atualizarContadorBanco();
+  try {
+    const r = await fetch('perguntas.json?t=' + Date.now(), { cache:'no-store' });
+    if(!r.ok) return;
+    const nb = bancoOnlineValido(await r.json());
+    if(nb){ BANCO = nb; atualizarContadorBanco(); }
+  } catch(e) { /* sem perguntas.json acessível: segue com a reserva embutida */ }
+}
+carregarBancoOnline();
 /* ================= MOTOR DO JOGO (PeerJS) ================= */
 const BASE = {1:100, 2:200, 3:300};
 const QTEMPO = 20;                 // segundos por pergunta
+/* Pontuação (teto por pergunta): quem acerta ganha uma fração do valor
+   máximo da dificuldade conforme a velocidade:
+   pontos = round(valorMax × (0,5 + 0,5 × tempoRestante/tempoTotal)).
+   Resposta instantânea ≈ valor cheio; no último segundo = metade.
+   Errar ou não responder = 0. Ninguém passa do valor da pergunta. */
+function pontosDaResposta(d, tl){
+  const frac = Math.max(0, Math.min(1, (tl || 0) / QTEMPO));
+  return Math.round(BASE[d] * (0.5 + 0.5 * frac));
+}
+function fmtSeg(v){ return (v == null ? '' : String(v.toFixed(1)).replace('.', ',') + 's'); }
 const PREFIX = 'quizmilhao-';
 let peer = null, isHost = false, myName = '', roomCode = '', myId = null;
 let hostConn = null;               // convidado: conexão com o anfitrião
@@ -438,7 +526,7 @@ function calcQI(score, maxTotal){
   return Math.round(70 + Math.pow(r, 0.85) * 75);
 }
 function rankingAtual(){
-  const list = players.map(p => ({ id:p.id, name:p.name, host:p.host, score:p.score,
+  const list = players.map(p => ({ id:p.id, name:p.name, host:p.host, score:p.score, acertos:p.acertos||0,
     qi: (G && G.tema==='qi') ? calcQI(p.score, G.maxTotal) : null }));
   list.sort((a,b)=> (G && G.tema==='qi') ? (b.qi - a.qi || b.score - a.score) : (b.score - a.score));
   return list;
@@ -523,14 +611,17 @@ function responder(idx){
   if(isHost) hostRecebeResposta(myId, idx, tl);
   else if(hostConn && hostConn.open) hostConn.send({ t:'answer', choice: idx, tl: Math.round(tl*10)/10 });
 }
-function renderRankList(ul, ranking, comQI){
+function renderRankList(ul, ranking, comQI, ganhos){
   ul.innerHTML='';
   const medal = ['🥇','🥈','🥉'];
   ranking.forEach((p,i)=>{
     const li = document.createElement('li');
     li.innerHTML = '<span></span><span class="pts"></span>';
     li.firstChild.textContent = (medal[i] || ((i+1)+'º')) + ' ' + p.name + (p.host ? ' (anfitrião)' : '');
-    li.querySelector('.pts').textContent = p.score + ' pts' + (comQI && p.qi != null ? ' • QI ' + p.qi : '');
+    let txt = p.score + ' pts' + (comQI && p.qi != null ? ' • QI ' + p.qi : '');
+    const g = ganhos && ganhos[p.id];
+    if(g && g.choice >= 0) txt += ' (+' + g.earned + ' nesta)';
+    li.querySelector('.pts').textContent = txt;
     ul.appendChild(li);
   });
 }
@@ -545,15 +636,21 @@ function renderReveal(d){
     else if(meu && meu.choice === i) b.classList.add('errada');
     else b.classList.add('apagada');
   });
-  if(meu && meu.ok){ $('#q-status').textContent = '✅ Você acertou! +' + meu.earned + ' pontos'; SFX.correct(); }
-  else if(meu && meu.choice >= 0){ $('#q-status').textContent = '❌ Você errou essa. A certa está em verde.'; SFX.wrong(); }
-  else { $('#q-status').textContent = '⏰ Você não respondeu a tempo. A certa está em verde.'; SFX.wrong(); }
-  renderRankList($('#rank-list'), d.ranking, d.tema === 'qi');
+  if(meu && meu.ok){ $('#q-status').textContent = '✅ Você acertou! +' + meu.earned + ' pts • respondeu em ' + fmtSeg(meu.tempo); SFX.correct(); }
+  else if(meu && meu.choice >= 0){ $('#q-status').textContent = '❌ Você errou essa (+0 pts • respondeu em ' + fmtSeg(meu.tempo) + '). A certa está em verde.'; SFX.wrong(); }
+  else { $('#q-status').textContent = '⏰ Você não respondeu a tempo (+0 pts). A certa está em verde.'; SFX.wrong(); }
+  renderRankList($('#rank-list'), d.ranking, d.tema === 'qi', d.rows);
   $('#reveal-box').style.display = 'block';
 }
 function renderFinal(d){
   V.phase = 'final'; pararTimer();
+  ULTIMO_FINAL = d;
   const r = d.ranking;
+  const minhaPos = r.findIndex(p => p.id === myId);
+  if(minhaPos >= 0){
+    const m = r[minhaPos];
+    MEU_RESULTADO = { nome: m.name, pontos: m.score, qi: m.qi, tema: d.tema, posicao: minhaPos + 1, total: r.length };
+  }
   const win = r[0];
   $('#win-name').textContent = win ? win.name : '—';
   $('#win-sub').textContent = win ? ('Vencedor com ' + win.score + ' pontos!') : '';
@@ -583,7 +680,7 @@ function criarSala(tentativa){
   $('#home-erro').style.display='none'; $('#home-wait').style.display='block'; $('#home-wait-txt').textContent='Criando a sala…';
   peer = new Peer(PREFIX + roomCode.toLowerCase());
   peer.on('open', ()=>{
-    players = [{ id:'HOST', name: myName, host:true, connected:true, score:0 }];
+    players = [{ id:'HOST', name: myName, host:true, connected:true, score:0, acertos:0 }];
     $('#home-wait').style.display='none';
     SFX.join(); hostLobbyBroadcast();
   });
@@ -601,7 +698,7 @@ function hostOnConn(conn){
       if(G && G.phase !== 'lobby'){ conn.send({ t:'negado', msg:'A partida já começou. Aguarde a próxima!' }); return; }
       if(players.length >= 8){ conn.send({ t:'negado', msg:'A sala está cheia (máximo de 8 jogadores).' }); return; }
       if(players.some(p=>p.id === conn.peer)) return;
-      players.push({ id: conn.peer, name: String(data.name||'Jogador').slice(0,16), host:false, connected:true, score:0 });
+      players.push({ id: conn.peer, name: String(data.name||'Jogador').slice(0,16), host:false, connected:true, score:0, acertos:0 });
       SFX.join(); hostLobbyBroadcast();
     }
     if(data.t === 'answer') hostRecebeResposta(conn.peer, data.choice, data.tl);
@@ -618,8 +715,8 @@ function hostDesconectou(pid){
 }
 function montarPerguntas(tema, n){
   let pool = [];
-  if(tema === 'geral') ['historia','geografia','ciencias','esportes','cinema'].forEach(t=> pool = pool.concat(BANK[t]));
-  else pool = BANK[tema].slice();
+  if(tema === 'geral') ['historia','geografia','ciencias','esportes','cinema'].forEach(t=> pool = pool.concat(BANCO[t]));
+  else pool = BANCO[tema].slice();
   pool = shuffle(pool);
   pool.sort((a,b)=>a.d - b.d);           // dificuldade crescente
   return pool.slice(0, n).map(item=>{
@@ -629,10 +726,11 @@ function montarPerguntas(tema, n){
 }
 function hostStart(){
   if(players.length < 1) return;
-  players.forEach(p=> p.score = 0);
+  players.forEach(p=>{ p.score = 0; p.acertos = 0; });
   const qs = montarPerguntas(selTema, selNQ);
   G = { qs, idx:0, phase:'q', answers:{}, maxTotal:0, tema: selTema, timer:null };
-  qs.forEach(q=> G.maxTotal += BASE[q.d] + QTEMPO*10);
+  qs.forEach(q=> G.maxTotal += BASE[q.d]);   // teto da partida: soma dos valores cheios
+  const st = $('#mundial-status'); if(st) st.textContent = '';
   hostNextQuestion();
 }
 function hostNextQuestion(){
@@ -667,8 +765,8 @@ function hostEndQuestion(){
   players.forEach(p=>{
     const a = G.answers[p.id];
     let earned = 0; const ok = !!(a && a.choice === q.ci);
-    if(ok){ earned = BASE[q.d] + Math.round(a.tl)*10; p.score += earned; }
-    rows[p.id] = { choice: a ? a.choice : -1, ok, earned };
+    if(ok){ earned = pontosDaResposta(q.d, a.tl); p.score += earned; p.acertos = (p.acertos||0) + 1; }
+    rows[p.id] = { choice: a ? a.choice : -1, ok, earned, tempo: a ? Math.round((QTEMPO - a.tl)*10)/10 : null };
   });
   const msg = { t:'reveal', correct:q.ci, rows, ranking: rankingAtual(), tema: G.tema };
   hostBroadcast(msg);
@@ -684,6 +782,7 @@ function hostFinal(){
   const msg = { t:'final', ranking: rankingAtual(), tema: G.tema };
   hostBroadcast(msg);
   renderFinal(msg);
+  enviarResultadosMundiais(msg.ranking, G.tema);
 }
 function hostAgain(){
   players.forEach(p=> p.score = 0);
@@ -726,7 +825,230 @@ function guestOnData(d){
   if(d.t === 'bye'){ showMsg('📴 O anfitrião saiu da sala. A partida foi encerrada.'); return; }
 }
 
+/* ---------- RANKING MUNDIAL (Supabase) ---------- */
+function enviarResultadosMundiais(ranking, tema){
+  if(!isHost || !SUPABASE_URL || !SUPABASE_ANON_KEY) return;
+  const status = $('#mundial-status');
+  const base = ranking.map((p, i) => ({
+    nome: p.name,
+    pontos: p.score,
+    acertos: p.acertos || 0,
+    total_perguntas: (G && G.qs) ? G.qs.length : 0,
+    tema: tema,
+    qi_estimado: tema === 'qi' ? p.qi : null,
+    vencedor: i === 0,
+    jogadores: ranking.length
+  }));
+  const teto = (G && G.maxTotal) ? G.maxTotal : null;
+  const postar = linhas => fetch(SUPABASE_URL + '/rest/v1/resultados', {
+    method: 'POST',
+    headers: { 'apikey': SUPABASE_ANON_KEY, 'Authorization': 'Bearer ' + SUPABASE_ANON_KEY,
+               'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+    body: JSON.stringify(linhas)
+  }).then(r => { if(!r.ok) throw new Error('HTTP ' + r.status); });
+  // Inclui pontos_maximos (teto da partida). Se o banco ainda não tiver a
+  // coluna, o POST falha e tentamos de novo sem ela — o envio nunca quebra.
+  const comTeto = teto ? base.map(l => ({ ...l, pontos_maximos: teto })) : base;
+  postar(comTeto)
+    .catch(() => teto ? postar(base) : Promise.reject(new Error('envio falhou')))
+    .then(() => { if(status) status.textContent = '🌍 Resultado salvo no Ranking Mundial!'; })
+    .catch(() => { if(status) status.textContent = '🌍 Ranking mundial indisponível no momento — mas a partida valeu!'; });
+}
+let mundialAba = 'pontos', mundialOrigem = 'scr-home';
+let ULTIMO_FINAL = null;   // última tela final exibida (para compartilhar)
+let MEU_RESULTADO = null;  // meu resultado na última partida (para compartilhar)
+let MUNDIAL_ROWS = [];     // linhas carregadas na tela do Ranking Mundial
+function abrirMundial(origem){
+  mundialOrigem = origem || 'scr-home';
+  show('scr-mundial');
+  carregarMundial();
+}
+async function carregarMundial(){
+  const load = $('#mundial-load'), erro = $('#mundial-erro'),
+        vazio = $('#mundial-vazio'), ul = $('#mundial-list');
+  $('#tab-mundial-pontos').classList.toggle('sel', mundialAba === 'pontos');
+  $('#tab-mundial-qi').classList.toggle('sel', mundialAba === 'qi');
+  ul.innerHTML = ''; erro.style.display = 'none'; vazio.style.display = 'none'; load.style.display = 'block';
+  if(!SUPABASE_URL || !SUPABASE_ANON_KEY){
+    load.style.display = 'none';
+    erro.textContent = '🌍 Ranking mundial indisponível no momento.';
+    erro.style.display = 'block';
+    return;
+  }
+  try {
+    const ehQI = mundialAba === 'qi';
+    const selBase = 'nome,pontos,acertos,total_perguntas,tema,qi_estimado,criado_em';
+    const filtro = ehQI ? '&qi_estimado=not.is.null' : '';
+    const ordem = ehQI ? 'qi_estimado' : 'pontos';
+    const buscar = sel => fetch(SUPABASE_URL + '/rest/v1/resultados?select=' + sel + filtro +
+      '&order=' + ordem + '.desc&limit=50',
+      { headers: { 'apikey': SUPABASE_ANON_KEY, 'Authorization': 'Bearer ' + SUPABASE_ANON_KEY } })
+      .then(r => { if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+    let linhas;
+    try { linhas = await buscar(selBase + ',pontos_maximos'); }
+    catch(e) { linhas = await buscar(selBase); }  // banco sem a coluna: lê sem ela
+    MUNDIAL_ROWS = linhas;
+    load.style.display = 'none';
+    if(!linhas.length){ vazio.style.display = 'block'; return; }
+    const medal = ['🥇','🥈','🥉'];
+    linhas.forEach((l, i) => {
+      const li = document.createElement('li');
+      li.innerHTML = '<span></span><span class="pts"></span>';
+      let dataTxt = '';
+      if(l.criado_em){
+        const dt = new Date(l.criado_em);
+        if(!isNaN(dt)) dataTxt = ' • ' + dt.toLocaleDateString('pt-BR') + ' ' +
+          dt.toLocaleTimeString('pt-BR', { hour:'2-digit', minute:'2-digit' });
+      }
+      li.firstChild.textContent = (medal[i] || ((i+1)+'º')) + ' ' + l.nome + ' • ' +
+        (TEMAS_NOME[l.tema] || l.tema) + dataTxt;
+      li.querySelector('.pts').textContent = ehQI ? ('QI ' + l.qi_estimado)
+        : (Number(l.pontos).toLocaleString('pt-BR') + ' pts' +
+           (l.pontos_maximos ? ' • ' + Math.round(l.pontos / l.pontos_maximos * 100) + '%' : ''));
+      ul.appendChild(li);
+    });
+  } catch(e) {
+    load.style.display = 'none';
+    erro.textContent = '🌍 Não foi possível carregar o ranking mundial agora. Tente de novo em instantes.';
+    erro.style.display = 'block';
+  }
+}
+
+/* ---------- COMPARTILHAR NOS STORIES (imagem 1080×1920) ---------- */
+function fonteQueCabe(ctx, texto, maxW, tamInicial, peso){
+  let tam = tamInicial;
+  do { ctx.font = (peso || '800') + ' ' + tam + 'px \'Segoe UI\', system-ui, sans-serif'; tam -= 4; }
+  while (ctx.measureText(texto).width > maxW && tam > 22);
+}
+function gerarStoriesCanvas(cfg){
+  const cv = document.createElement('canvas');
+  cv.width = 1080; cv.height = 1920;
+  const ctx = cv.getContext('2d');
+  const grad = ctx.createLinearGradient(0, 0, 0, 1920);
+  grad.addColorStop(0, '#1b3296'); grad.addColorStop(0.45, '#12236b'); grad.addColorStop(1, '#0a1440');
+  ctx.fillStyle = grad; ctx.fillRect(0, 0, 1080, 1920);
+  ctx.fillStyle = 'rgba(255,255,255,0.45)';
+  [[120,180],[950,140],[200,560],[900,640],[80,1100],[990,1200],[160,1500],[920,1560],[540,90],[60,820],[1010,860]]
+    .forEach(([x, y]) => { ctx.beginPath(); ctx.arc(x, y, 4, 0, 7); ctx.fill(); });
+  ctx.strokeStyle = '#f5c542'; ctx.lineWidth = 6;
+  if (ctx.roundRect){ ctx.beginPath(); ctx.roundRect(36, 36, 1008, 1848, 36); ctx.stroke(); }
+  else ctx.strokeRect(36, 36, 1008, 1848);
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#f5c542';
+  fonteQueCabe(ctx, 'QUIZ MILIONÁRIO', 940, 96, '900');
+  ctx.fillText('QUIZ MILIONÁRIO', 540, 196);
+  ctx.fillStyle = '#b9c2e8'; ctx.font = '600 38px \'Segoe UI\', system-ui, sans-serif';
+  try { ctx.letterSpacing = '16px'; } catch(e) {}
+  ctx.fillText('ONLINE', 540, 262);
+  try { ctx.letterSpacing = '0px'; } catch(e) {}
+  ctx.fillStyle = '#ffffff';
+  fonteQueCabe(ctx, cfg.secao, 940, 58, '800');
+  ctx.fillText(cfg.secao, 540, 392);
+  let y = 540;
+  if (cfg.destaque){
+    ctx.fillStyle = '#b9c2e8';
+    fonteQueCabe(ctx, cfg.destaque.rotulo, 940, 40, '700');
+    ctx.fillText(cfg.destaque.rotulo, 540, y); y += 108;
+    ctx.fillStyle = '#f5c542';
+    fonteQueCabe(ctx, cfg.destaque.nome, 940, 92, '900');
+    ctx.fillText(cfg.destaque.nome, 540, y); y += 84;
+    ctx.fillStyle = '#ffffff';
+    fonteQueCabe(ctx, cfg.destaque.pontosTxt, 940, 56, '800');
+    ctx.fillText(cfg.destaque.pontosTxt, 540, y); y += 96;
+    if (cfg.destaque.qi != null){
+      const txt = '🧠 QI ESTIMADO: ' + cfg.destaque.qi;
+      ctx.font = '800 58px \'Segoe UI\', system-ui, sans-serif';
+      const w = Math.min(940, ctx.measureText(txt).width + 90);
+      ctx.fillStyle = 'rgba(150,80,255,0.30)';
+      if (ctx.roundRect){ ctx.beginPath(); ctx.roundRect(540 - w/2, y - 62, w, 104, 52); ctx.fill(); }
+      else ctx.fillRect(540 - w/2, y - 62, w, 104);
+      ctx.strokeStyle = '#c99aff'; ctx.lineWidth = 3;
+      if (ctx.roundRect){ ctx.beginPath(); ctx.roundRect(540 - w/2, y - 62, w, 104, 52); ctx.stroke(); }
+      ctx.fillStyle = '#e3c8ff';
+      ctx.fillText(txt, 540, y + 12);
+      y += 150;
+    }
+  }
+  y += 30;
+  ctx.fillStyle = 'rgba(245,197,66,0.55)'; ctx.fillRect(240, y, 600, 3); y += 92;
+  (cfg.linhas || []).slice(0, 6).forEach(l => {
+    ctx.fillStyle = '#ffffff';
+    fonteQueCabe(ctx, l, 940, 47, '700');
+    ctx.fillText(l, 540, y);
+    y += 82;
+  });
+  ctx.fillStyle = '#f5c542';
+  fonteQueCabe(ctx, 'encontretudoleonida.github.io/quiz-milhao', 940, 42, '800');
+  ctx.fillText('encontretudoleonida.github.io/quiz-milhao', 540, 1752);
+  ctx.fillStyle = '#b9c2e8'; ctx.font = '600 36px \'Segoe UI\', system-ui, sans-serif';
+  ctx.fillText('Criado por Bryan Rodrigues', 540, 1824);
+  return cv;
+}
+function medalha(i){ return ['🥇','🥈','🥉'][i] || ((i+1) + 'º'); }
+function storiesDoFinal(){
+  if(!ULTIMO_FINAL) return null;
+  const r = ULTIMO_FINAL.ranking, win = r[0];
+  return gerarStoriesCanvas({
+    secao: ULTIMO_FINAL.tema === 'qi' ? '🧠 RANKING FINAL • MODO QI' : '🏆 RANKING FINAL',
+    destaque: win ? { rotulo: 'VENCEDOR', nome: win.name,
+      pontosTxt: Number(win.score).toLocaleString('pt-BR') + ' pontos',
+      qi: ULTIMO_FINAL.tema === 'qi' ? win.qi : null } : null,
+    linhas: r.slice(0, 5).map((p, i) => medalha(i) + ' ' + p.name + ' • ' +
+      Number(p.score).toLocaleString('pt-BR') + ' pts' +
+      (ULTIMO_FINAL.tema === 'qi' && p.qi != null ? ' • QI ' + p.qi : ''))
+  });
+}
+function storiesDoMundial(){
+  const rows = MUNDIAL_ROWS || [];
+  let destaque = null;
+  if (MEU_RESULTADO){
+    const idx = rows.findIndex(l => l.nome === MEU_RESULTADO.nome && Number(l.pontos) === MEU_RESULTADO.pontos);
+    destaque = { rotulo: idx >= 0 ? ('MINHA POSIÇÃO NO MUNDIAL: ' + (idx + 1) + 'º') : 'MEU RESULTADO',
+      nome: MEU_RESULTADO.nome,
+      pontosTxt: Number(MEU_RESULTADO.pontos).toLocaleString('pt-BR') + ' pontos',
+      qi: (mundialAba === 'qi' || MEU_RESULTADO.tema === 'qi') ? MEU_RESULTADO.qi : null };
+  } else if (rows.length){
+    destaque = { rotulo: 'LÍDER DO RANKING MUNDIAL', nome: rows[0].nome,
+      pontosTxt: Number(rows[0].pontos).toLocaleString('pt-BR') + ' pontos',
+      qi: mundialAba === 'qi' ? rows[0].qi_estimado : null };
+  }
+  return gerarStoriesCanvas({
+    secao: '🌍 RANKING MUNDIAL',
+    destaque,
+    linhas: rows.slice(0, 5).map((l, i) => medalha(i) + ' ' + l.nome + ' • ' +
+      (mundialAba === 'qi' ? ('QI ' + l.qi_estimado) : (Number(l.pontos).toLocaleString('pt-BR') + ' pts')))
+  });
+}
+async function compartilharStories(canvas, statusEl){
+  if(!canvas) return;
+  const blob = await new Promise(r => canvas.toBlob(r, 'image/png'));
+  if(!blob) return;
+  const file = new File([blob], 'quiz-milionario-stories.png', { type: 'image/png' });
+  if (navigator.canShare && navigator.canShare({ files: [file] })){
+    try {
+      await navigator.share({ files: [file], title: 'Quiz Milionário Online' });
+      if(statusEl) statusEl.textContent = '';
+      return;
+    } catch(e) {
+      if (e && e.name === 'AbortError') return;  // jogador cancelou: não força download
+    }
+  }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'quiz-milionario-stories.png';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  if(statusEl) statusEl.textContent = 'Imagem salva! Poste nos Stories do Instagram 📲';
+}
+
 /* ---------- eventos da interface ---------- */
+$('#btn-share-final').addEventListener('click', ()=>{ SFX.click(); compartilharStories(storiesDoFinal(), $('#share-status-final')); });
+$('#btn-share-mundial').addEventListener('click', ()=>{ SFX.click(); compartilharStories(storiesDoMundial(), $('#share-status-mundial')); });
+$('#btn-mundial').addEventListener('click', ()=>{ SFX.click(); abrirMundial('scr-home'); });
+$('#btn-mundial-final').addEventListener('click', ()=>{ SFX.click(); abrirMundial('scr-final'); });
+$('#btn-mundial-voltar').addEventListener('click', ()=>{ SFX.click(); show(mundialOrigem); });
+$('#tab-mundial-pontos').addEventListener('click', ()=>{ if(mundialAba !== 'pontos'){ mundialAba = 'pontos'; SFX.click(); carregarMundial(); } });
+$('#tab-mundial-qi').addEventListener('click', ()=>{ if(mundialAba !== 'qi'){ mundialAba = 'qi'; SFX.click(); carregarMundial(); } });
 $('#btn-create').addEventListener('click', ()=>{ ac(); SFX.click(); criarSala(0); });
 $('#btn-join').addEventListener('click', ()=>{ ac(); SFX.click(); entrarSala(); });
 $('#inp-code').addEventListener('input', e=>{ e.target.value = e.target.value.toUpperCase(); });
