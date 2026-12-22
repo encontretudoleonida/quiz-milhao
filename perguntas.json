@@ -1,0 +1,1573 @@
+{
+  "versao": 1,
+  "atualizadoEm": "2026-12-22",
+  "temas": {
+    "historia": [
+      {
+        "q": "Em que ano os portugueses chegaram ao Brasil?",
+        "a": "1500",
+        "w": [
+          "1492",
+          "1522",
+          "1488"
+        ],
+        "d": 1
+      },
+      {
+        "q": "Quem foi o primeiro presidente do Brasil?",
+        "a": "Marechal Deodoro da Fonseca",
+        "w": [
+          "Getúlio Vargas",
+          "Juscelino Kubitschek",
+          "Dom Pedro II"
+        ],
+        "d": 1
+      },
+      {
+        "q": "A Segunda Guerra Mundial terminou em que ano?",
+        "a": "1945",
+        "w": [
+          "1939",
+          "1941",
+          "1950"
+        ],
+        "d": 1
+      },
+      {
+        "q": "Qual civilização construiu as pirâmides de Gizé?",
+        "a": "Os egípcios",
+        "w": [
+          "Os maias",
+          "Os romanos",
+          "Os gregos"
+        ],
+        "d": 1
+      },
+      {
+        "q": "Em que ano foi proclamada a Independência do Brasil?",
+        "a": "1822",
+        "w": [
+          "1889",
+          "1500",
+          "1808"
+        ],
+        "d": 1
+      },
+      {
+        "q": "Qual país construiu a Grande Muralha?",
+        "a": "China",
+        "w": [
+          "Japão",
+          "Mongólia",
+          "Coreia"
+        ],
+        "d": 1
+      },
+      {
+        "q": "Os vikings vieram originalmente de qual região?",
+        "a": "Escandinávia",
+        "w": [
+          "Mediterrâneo",
+          "Ásia Central",
+          "África do Norte"
+        ],
+        "d": 1
+      },
+      {
+        "q": "Júlio César foi um líder de qual civilização?",
+        "a": "Roma Antiga",
+        "w": [
+          "Grécia Antiga",
+          "Egito Antigo",
+          "Cartago"
+        ],
+        "d": 1
+      },
+      {
+        "q": "A Revolução Francesa começou em que ano?",
+        "a": "1789",
+        "w": [
+          "1799",
+          "1689",
+          "1848"
+        ],
+        "d": 2
+      },
+      {
+        "q": "Quem foi o primeiro homem a pisar na Lua?",
+        "a": "Neil Armstrong",
+        "w": [
+          "Yuri Gagarin",
+          "Buzz Aldrin",
+          "Michael Collins"
+        ],
+        "d": 2
+      },
+      {
+        "q": "O Muro de Berlim caiu em que ano?",
+        "a": "1989",
+        "w": [
+          "1991",
+          "1979",
+          "1985"
+        ],
+        "d": 2
+      },
+      {
+        "q": "Qual era o nome da nau capitânia de Cristóvão Colombo?",
+        "a": "Santa Maria",
+        "w": [
+          "Vitória",
+          "Mayflower",
+          "Bounty"
+        ],
+        "d": 2
+      },
+      {
+        "q": "A Primeira Guerra Mundial começou em que ano?",
+        "a": "1914",
+        "w": [
+          "1918",
+          "1905",
+          "1936"
+        ],
+        "d": 2
+      },
+      {
+        "q": "Quem liderou a independência da Índia com protestos pacíficos?",
+        "a": "Mahatma Gandhi",
+        "w": [
+          "Jawaharlal Nehru",
+          "Winston Churchill",
+          "Nelson Mandela"
+        ],
+        "d": 2
+      },
+      {
+        "q": "Em que ano foi abolida a escravidão no Brasil?",
+        "a": "1888",
+        "w": [
+          "1822",
+          "1889",
+          "1871"
+        ],
+        "d": 2
+      },
+      {
+        "q": "Qual foi a primeira capital do Brasil?",
+        "a": "Salvador",
+        "w": [
+          "Rio de Janeiro",
+          "Olinda",
+          "São Paulo"
+        ],
+        "d": 2
+      },
+      {
+        "q": "Tiradentes foi o mártir de qual movimento?",
+        "a": "Inconfidência Mineira",
+        "w": [
+          "Revolução Farroupilha",
+          "Guerra dos Emboabas",
+          "Revolta da Chibata"
+        ],
+        "d": 2
+      },
+      {
+        "q": "Qual explorador comandou a primeira volta ao mundo de navio?",
+        "a": "Fernão de Magalhães",
+        "w": [
+          "Vasco da Gama",
+          "Américo Vespúcio",
+          "Pedro Álvares Cabral"
+        ],
+        "d": 2
+      },
+      {
+        "q": "Qual tratado encerrou oficialmente a Primeira Guerra Mundial?",
+        "a": "Tratado de Versalhes",
+        "w": [
+          "Tratado de Utrecht",
+          "Tratado de Tordesilhas",
+          "Tratado de Madri"
+        ],
+        "d": 3
+      },
+      {
+        "q": "Quem é considerado o primeiro imperador de Roma?",
+        "a": "Augusto",
+        "w": [
+          "Júlio César",
+          "Nero",
+          "Trajano"
+        ],
+        "d": 3
+      },
+      {
+        "q": "A lendária cidade de Troia ficava onde hoje é qual país?",
+        "a": "Turquia",
+        "w": [
+          "Grécia",
+          "Itália",
+          "Egito"
+        ],
+        "d": 3
+      },
+      {
+        "q": "Qual rainha do Egito se aliou a Roma e a Marco Antônio?",
+        "a": "Cleópatra",
+        "w": [
+          "Nefertiti",
+          "Hatshepsut",
+          "Nefertari"
+        ],
+        "d": 3
+      },
+      {
+        "q": "Em que ano ocorreu a Revolução Russa?",
+        "a": "1917",
+        "w": [
+          "1905",
+          "1921",
+          "1945"
+        ],
+        "d": 3
+      },
+      {
+        "q": "Qual civilização inventou a escrita cuneiforme?",
+        "a": "Os sumérios",
+        "w": [
+          "Os fenícios",
+          "Os hititas",
+          "Os persas"
+        ],
+        "d": 3
+      },
+      {
+        "q": "A Guerra dos Cem Anos foi disputada entre quais países?",
+        "a": "Inglaterra e França",
+        "w": [
+          "Espanha e Portugal",
+          "Roma e Cartago",
+          "Áustria e Prússia"
+        ],
+        "d": 3
+      }
+    ],
+    "geografia": [
+      {
+        "q": "Qual é a capital da França?",
+        "a": "Paris",
+        "w": [
+          "Londres",
+          "Roma",
+          "Madri"
+        ],
+        "d": 1
+      },
+      {
+        "q": "Qual é o maior oceano do planeta?",
+        "a": "Oceano Pacífico",
+        "w": [
+          "Oceano Atlântico",
+          "Oceano Índico",
+          "Oceano Ártico"
+        ],
+        "d": 1
+      },
+      {
+        "q": "Qual é o maior país do mundo em área territorial?",
+        "a": "Rússia",
+        "w": [
+          "Canadá",
+          "China",
+          "Estados Unidos"
+        ],
+        "d": 1
+      },
+      {
+        "q": "Em que continente fica o Egito?",
+        "a": "África",
+        "w": [
+          "Ásia",
+          "Europa",
+          "América do Sul"
+        ],
+        "d": 1
+      },
+      {
+        "q": "Qual é a capital do Japão?",
+        "a": "Tóquio",
+        "w": [
+          "Pequim",
+          "Seul",
+          "Bangkok"
+        ],
+        "d": 1
+      },
+      {
+        "q": "Qual país europeu tem o formato de uma bota?",
+        "a": "Itália",
+        "w": [
+          "Grécia",
+          "Espanha",
+          "Portugal"
+        ],
+        "d": 1
+      },
+      {
+        "q": "Qual é a capital da Argentina?",
+        "a": "Buenos Aires",
+        "w": [
+          "Santiago",
+          "Montevidéu",
+          "Lima"
+        ],
+        "d": 1
+      },
+      {
+        "q": "Qual oceano banha a costa do Brasil?",
+        "a": "Oceano Atlântico",
+        "w": [
+          "Oceano Pacífico",
+          "Oceano Índico",
+          "Mar do Caribe"
+        ],
+        "d": 1
+      },
+      {
+        "q": "Qual rio atravessa a floresta amazônica e deságua no Atlântico?",
+        "a": "Rio Amazonas",
+        "w": [
+          "Rio São Francisco",
+          "Rio Paraná",
+          "Rio Tocantins"
+        ],
+        "d": 2
+      },
+      {
+        "q": "Qual é a capital da Austrália?",
+        "a": "Camberra",
+        "w": [
+          "Sydney",
+          "Melbourne",
+          "Perth"
+        ],
+        "d": 2
+      },
+      {
+        "q": "Qual é o maior deserto quente do mundo?",
+        "a": "Deserto do Saara",
+        "w": [
+          "Deserto do Atacama",
+          "Deserto de Gobi",
+          "Deserto do Kalahari"
+        ],
+        "d": 2
+      },
+      {
+        "q": "Qual é o país mais populoso do mundo atualmente?",
+        "a": "Índia",
+        "w": [
+          "China",
+          "Estados Unidos",
+          "Indonésia"
+        ],
+        "d": 2
+      },
+      {
+        "q": "Qual é a montanha mais alta do mundo?",
+        "a": "Monte Everest",
+        "w": [
+          "K2",
+          "Monte Kilimanjaro",
+          "Monte Aconcágua"
+        ],
+        "d": 2
+      },
+      {
+        "q": "Em que país fica a cidade histórica de Machu Picchu?",
+        "a": "Peru",
+        "w": [
+          "Bolívia",
+          "Chile",
+          "Colômbia"
+        ],
+        "d": 2
+      },
+      {
+        "q": "Qual é a capital do Canadá?",
+        "a": "Ottawa",
+        "w": [
+          "Toronto",
+          "Vancouver",
+          "Montreal"
+        ],
+        "d": 2
+      },
+      {
+        "q": "A Cordilheira dos Andes fica em qual continente?",
+        "a": "América do Sul",
+        "w": [
+          "América do Norte",
+          "Ásia",
+          "África"
+        ],
+        "d": 2
+      },
+      {
+        "q": "O Monte Everest fica em qual cordilheira?",
+        "a": "Himalaia",
+        "w": [
+          "Andes",
+          "Alpes",
+          "Montanhas Rochosas"
+        ],
+        "d": 2
+      },
+      {
+        "q": "Quantos estados tem o Brasil, sem contar o Distrito Federal?",
+        "a": "26",
+        "w": [
+          "25",
+          "27",
+          "24"
+        ],
+        "d": 2
+      },
+      {
+        "q": "Qual é a capital da Mongólia?",
+        "a": "Ulã Bator",
+        "w": [
+          "Astana",
+          "Bishkek",
+          "Katmandu"
+        ],
+        "d": 3
+      },
+      {
+        "q": "Qual estreito separa a Europa da África?",
+        "a": "Estreito de Gibraltar",
+        "w": [
+          "Estreito de Bósforo",
+          "Estreito de Malaca",
+          "Estreito de Magalhães"
+        ],
+        "d": 3
+      },
+      {
+        "q": "Qual é o menor país do mundo?",
+        "a": "Vaticano",
+        "w": [
+          "Mônaco",
+          "Malta",
+          "Liechtenstein"
+        ],
+        "d": 3
+      },
+      {
+        "q": "O rio Danúbio deságua em qual mar?",
+        "a": "Mar Negro",
+        "w": [
+          "Mar Cáspio",
+          "Mar Báltico",
+          "Mar Mediterrâneo"
+        ],
+        "d": 3
+      },
+      {
+        "q": "Qual país insular tem como capital a cidade de Wellington?",
+        "a": "Nova Zelândia",
+        "w": [
+          "Austrália",
+          "Islândia",
+          "Madagascar"
+        ],
+        "d": 3
+      },
+      {
+        "q": "Qual é o lago mais profundo do mundo?",
+        "a": "Lago Baikal",
+        "w": [
+          "Lago Titicaca",
+          "Lago Tanganica",
+          "Lago Vitória"
+        ],
+        "d": 3
+      },
+      {
+        "q": "Qual é considerado o deserto mais seco do mundo?",
+        "a": "Deserto do Atacama",
+        "w": [
+          "Deserto do Saara",
+          "Deserto de Gobi",
+          "Deserto da Namíbia"
+        ],
+        "d": 3
+      }
+    ],
+    "ciencias": [
+      {
+        "q": "Qual é a fórmula química da água?",
+        "a": "H₂O",
+        "w": [
+          "CO₂",
+          "O₂",
+          "H₂SO₄"
+        ],
+        "d": 1
+      },
+      {
+        "q": "Qual planeta é conhecido como Planeta Vermelho?",
+        "a": "Marte",
+        "w": [
+          "Vênus",
+          "Júpiter",
+          "Mercúrio"
+        ],
+        "d": 1
+      },
+      {
+        "q": "Qual é o maior órgão do corpo humano?",
+        "a": "A pele",
+        "w": [
+          "O fígado",
+          "O coração",
+          "O pulmão"
+        ],
+        "d": 1
+      },
+      {
+        "q": "Qual gás as plantas absorvem do ar para a fotossíntese?",
+        "a": "Dióxido de carbono",
+        "w": [
+          "Oxigênio",
+          "Nitrogênio",
+          "Hidrogênio"
+        ],
+        "d": 1
+      },
+      {
+        "q": "Qual é o animal terrestre mais rápido do mundo?",
+        "a": "Guepardo",
+        "w": [
+          "Leão",
+          "Cavalo",
+          "Antílope"
+        ],
+        "d": 1
+      },
+      {
+        "q": "Qual força da natureza nos mantém presos ao chão?",
+        "a": "A gravidade",
+        "w": [
+          "O magnetismo",
+          "A fricção",
+          "A pressão do ar"
+        ],
+        "d": 1
+      },
+      {
+        "q": "Qual é o maior mamífero do mundo?",
+        "a": "Baleia-azul",
+        "w": [
+          "Elefante-africano",
+          "Girafa",
+          "Hipopótamo"
+        ],
+        "d": 1
+      },
+      {
+        "q": "Qual é o satélite natural da Terra?",
+        "a": "A Lua",
+        "w": [
+          "Titã",
+          "Europa",
+          "Fobos"
+        ],
+        "d": 1
+      },
+      {
+        "q": "Quem propôs a teoria da evolução por seleção natural?",
+        "a": "Charles Darwin",
+        "w": [
+          "Albert Einstein",
+          "Isaac Newton",
+          "Gregor Mendel"
+        ],
+        "d": 2
+      },
+      {
+        "q": "Qual elemento químico tem o símbolo Au?",
+        "a": "Ouro",
+        "w": [
+          "Prata",
+          "Alumínio",
+          "Argônio"
+        ],
+        "d": 2
+      },
+      {
+        "q": "Quantos planetas tem o Sistema Solar?",
+        "a": "8",
+        "w": [
+          "9",
+          "7",
+          "10"
+        ],
+        "d": 2
+      },
+      {
+        "q": "Qual é a unidade de medida da força?",
+        "a": "Newton",
+        "w": [
+          "Joule",
+          "Watt",
+          "Pascal"
+        ],
+        "d": 2
+      },
+      {
+        "q": "Quem formulou a lei da gravitação universal?",
+        "a": "Isaac Newton",
+        "w": [
+          "Galileu Galilei",
+          "Niels Bohr",
+          "Marie Curie"
+        ],
+        "d": 2
+      },
+      {
+        "q": "O DNA tem o formato de quê?",
+        "a": "Dupla hélice",
+        "w": [
+          "Esfera",
+          "Cubo",
+          "Espiral simples"
+        ],
+        "d": 2
+      },
+      {
+        "q": "Qual vitamina o corpo produz na pele com a luz do sol?",
+        "a": "Vitamina D",
+        "w": [
+          "Vitamina C",
+          "Vitamina A",
+          "Vitamina B12"
+        ],
+        "d": 2
+      },
+      {
+        "q": "Qual é o maior osso do corpo humano?",
+        "a": "Fêmur",
+        "w": [
+          "Tíbia",
+          "Úmero",
+          "Crânio"
+        ],
+        "d": 2
+      },
+      {
+        "q": "A que temperatura a água ferve ao nível do mar?",
+        "a": "100 °C",
+        "w": [
+          "90 °C",
+          "80 °C",
+          "120 °C"
+        ],
+        "d": 2
+      },
+      {
+        "q": "Quantos ossos tem, aproximadamente, o corpo humano adulto?",
+        "a": "206",
+        "w": [
+          "106",
+          "306",
+          "186"
+        ],
+        "d": 2
+      },
+      {
+        "q": "Qual partícula ficou conhecida como 'partícula de Deus'?",
+        "a": "Bóson de Higgs",
+        "w": [
+          "Elétron",
+          "Nêutron",
+          "Fóton"
+        ],
+        "d": 3
+      },
+      {
+        "q": "Qual é o único metal líquido em temperatura ambiente?",
+        "a": "Mercúrio",
+        "w": [
+          "Chumbo",
+          "Estanho",
+          "Gálio"
+        ],
+        "d": 3
+      },
+      {
+        "q": "Quantos cromossomos tem uma célula humana normal?",
+        "a": "46",
+        "w": [
+          "23",
+          "48",
+          "44"
+        ],
+        "d": 3
+      },
+      {
+        "q": "Em qual camada da atmosfera fica a camada de ozônio?",
+        "a": "Estratosfera",
+        "w": [
+          "Troposfera",
+          "Termosfera",
+          "Exosfera"
+        ],
+        "d": 3
+      },
+      {
+        "q": "Quantos elementos químicos tem a tabela periódica atualmente?",
+        "a": "118",
+        "w": [
+          "92",
+          "108",
+          "126"
+        ],
+        "d": 3
+      },
+      {
+        "q": "Qual órgão do corpo humano produz a insulina?",
+        "a": "Pâncreas",
+        "w": [
+          "Fígado",
+          "Baço",
+          "Rim"
+        ],
+        "d": 3
+      },
+      {
+        "q": "Qual é a velocidade aproximada da luz no vácuo?",
+        "a": "300 mil km/s",
+        "w": [
+          "150 mil km/s",
+          "30 mil km/s",
+          "1 milhão de km/s"
+        ],
+        "d": 3
+      }
+    ],
+    "esportes": [
+      {
+        "q": "Quantos jogadores de um time de futebol ficam em campo?",
+        "a": "11",
+        "w": [
+          "10",
+          "12",
+          "9"
+        ],
+        "d": 1
+      },
+      {
+        "q": "De quantos em quantos anos acontece a Copa do Mundo de futebol?",
+        "a": "4 anos",
+        "w": [
+          "2 anos",
+          "3 anos",
+          "5 anos"
+        ],
+        "d": 1
+      },
+      {
+        "q": "Qual país tem mais títulos de Copa do Mundo de futebol?",
+        "a": "Brasil",
+        "w": [
+          "Alemanha",
+          "Argentina",
+          "Itália"
+        ],
+        "d": 1
+      },
+      {
+        "q": "Qual esporte é disputado no torneio de Wimbledon?",
+        "a": "Tênis",
+        "w": [
+          "Golfe",
+          "Críquete",
+          "Rúgbi"
+        ],
+        "d": 1
+      },
+      {
+        "q": "No vôlei, quantos jogadores de cada time ficam em quadra?",
+        "a": "6",
+        "w": [
+          "5",
+          "7",
+          "4"
+        ],
+        "d": 1
+      },
+      {
+        "q": "Quantos minutos dura o tempo normal de um jogo de futebol?",
+        "a": "90 minutos",
+        "w": [
+          "80 minutos",
+          "100 minutos",
+          "120 minutos"
+        ],
+        "d": 1
+      },
+      {
+        "q": "Em que esporte os atletas lutam dentro de um octógono?",
+        "a": "MMA (UFC)",
+        "w": [
+          "Boxe",
+          "Judô",
+          "Taekwondo"
+        ],
+        "d": 1
+      },
+      {
+        "q": "No xadrez, qual peça se move em formato de 'L'?",
+        "a": "O cavalo",
+        "w": [
+          "O bispo",
+          "A torre",
+          "A rainha"
+        ],
+        "d": 1
+      },
+      {
+        "q": "Quantos anéis tem o símbolo dos Jogos Olímpicos?",
+        "a": "5",
+        "w": [
+          "4",
+          "6",
+          "7"
+        ],
+        "d": 2
+      },
+      {
+        "q": "Qual é a distância oficial aproximada de uma maratona?",
+        "a": "42 km",
+        "w": [
+          "26 km",
+          "50 km",
+          "35 km"
+        ],
+        "d": 2
+      },
+      {
+        "q": "Quem é o maior medalhista olímpico da história?",
+        "a": "Michael Phelps",
+        "w": [
+          "Usain Bolt",
+          "Carl Lewis",
+          "Larisa Latynina"
+        ],
+        "d": 2
+      },
+      {
+        "q": "Em que país surgiram os Jogos Olímpicos da Antiguidade?",
+        "a": "Grécia",
+        "w": [
+          "Itália",
+          "Egito",
+          "Turquia"
+        ],
+        "d": 2
+      },
+      {
+        "q": "Qual país sediou a primeira Copa do Mundo de futebol, em 1930?",
+        "a": "Uruguai",
+        "w": [
+          "Brasil",
+          "Inglaterra",
+          "Itália"
+        ],
+        "d": 2
+      },
+      {
+        "q": "Qual é o único país que disputou todas as Copas do Mundo de futebol?",
+        "a": "Brasil",
+        "w": [
+          "Alemanha",
+          "Argentina",
+          "Inglaterra"
+        ],
+        "d": 2
+      },
+      {
+        "q": "Qual boxeador ficou conhecido pelo apelido 'The Greatest'?",
+        "a": "Muhammad Ali",
+        "w": [
+          "Mike Tyson",
+          "Rocky Marciano",
+          "George Foreman"
+        ],
+        "d": 2
+      },
+      {
+        "q": "Qual tenista brasileiro foi número 1 do mundo e tricampeão de Roland Garros?",
+        "a": "Gustavo Kuerten",
+        "w": [
+          "Thomaz Bellucci",
+          "Fernando Meligeni",
+          "Bruno Soares"
+        ],
+        "d": 2
+      },
+      {
+        "q": "O Super Bowl é a grande final de qual esporte?",
+        "a": "Futebol americano",
+        "w": [
+          "Beisebol",
+          "Basquete",
+          "Hóquei no gelo"
+        ],
+        "d": 2
+      },
+      {
+        "q": "De que cor é a camisa do líder geral do Tour de France?",
+        "a": "Amarela",
+        "w": [
+          "Verde",
+          "Rosa",
+          "Branca"
+        ],
+        "d": 2
+      },
+      {
+        "q": "Quantos títulos mundiais de Fórmula 1 conquistou Ayrton Senna?",
+        "a": "3",
+        "w": [
+          "2",
+          "4",
+          "5"
+        ],
+        "d": 3
+      },
+      {
+        "q": "Qual é a altura oficial de uma cesta de basquete?",
+        "a": "3,05 metros",
+        "w": [
+          "2,90 metros",
+          "3,20 metros",
+          "3,50 metros"
+        ],
+        "d": 3
+      },
+      {
+        "q": "Em que ano o Brasil conquistou sua primeira Copa do Mundo de futebol?",
+        "a": "1958",
+        "w": [
+          "1950",
+          "1962",
+          "1970"
+        ],
+        "d": 3
+      },
+      {
+        "q": "Quantos sets, no máximo, tem uma partida masculina de tênis em um Grand Slam?",
+        "a": "5",
+        "w": [
+          "3",
+          "4",
+          "7"
+        ],
+        "d": 3
+      },
+      {
+        "q": "Qual é a prova mais longa da natação em piscina nos Jogos Olímpicos?",
+        "a": "1500 m livre",
+        "w": [
+          "800 m livre",
+          "400 m medley",
+          "200 m borboleta"
+        ],
+        "d": 3
+      },
+      {
+        "q": "Em que cidade foram realizados os Jogos Olímpicos de 2016?",
+        "a": "Rio de Janeiro",
+        "w": [
+          "Londres",
+          "Pequim",
+          "Tóquio"
+        ],
+        "d": 3
+      },
+      {
+        "q": "Quantas voltas completas um atleta corre na prova dos 10.000 m em pista oficial de 400 m?",
+        "a": "25 voltas",
+        "w": [
+          "20 voltas",
+          "30 voltas",
+          "40 voltas"
+        ],
+        "d": 3
+      }
+    ],
+    "cinema": [
+      {
+        "q": "De qual saga é a famosa frase 'Que a Força esteja com você'?",
+        "a": "Star Wars",
+        "w": [
+          "Star Trek",
+          "Guardiões da Galáxia",
+          "Duna"
+        ],
+        "d": 1
+      },
+      {
+        "q": "Qual é o nome do cowboy de brinquedo em 'Toy Story'?",
+        "a": "Woody",
+        "w": [
+          "Buzz",
+          "Rex",
+          "Slinky"
+        ],
+        "d": 1
+      },
+      {
+        "q": "Qual é o nome da escola de magia dos filmes de Harry Potter?",
+        "a": "Hogwarts",
+        "w": [
+          "Nárnia",
+          "Valfenda",
+          "Camelot"
+        ],
+        "d": 1
+      },
+      {
+        "q": "Em que fruta mora o personagem Bob Esponja?",
+        "a": "Num abacaxi",
+        "w": [
+          "Numa laranja",
+          "Num coco",
+          "Numa melancia"
+        ],
+        "d": 1
+      },
+      {
+        "q": "Qual super-herói é conhecido como o 'Homem-Morcego'?",
+        "a": "Batman",
+        "w": [
+          "Super-Homem",
+          "Homem-Aranha",
+          "Flash"
+        ],
+        "d": 1
+      },
+      {
+        "q": "Qual filme de animação tem a música 'Let It Go'?",
+        "a": "Frozen",
+        "w": [
+          "Moana",
+          "Enrolados",
+          "Valente"
+        ],
+        "d": 1
+      },
+      {
+        "q": "Qual empresa criou o personagem Mickey Mouse?",
+        "a": "Disney",
+        "w": [
+          "Pixar",
+          "DreamWorks",
+          "Warner Bros."
+        ],
+        "d": 1
+      },
+      {
+        "q": "Em 'Shrek', qual animal é o melhor amigo do ogro?",
+        "a": "O Burro",
+        "w": [
+          "O Gato de Botas",
+          "O Dragão",
+          "O Lobo Mau"
+        ],
+        "d": 1
+      },
+      {
+        "q": "Quem dirigiu o filme 'Titanic' (1997)?",
+        "a": "James Cameron",
+        "w": [
+          "Steven Spielberg",
+          "Christopher Nolan",
+          "Ridley Scott"
+        ],
+        "d": 2
+      },
+      {
+        "q": "Quem interpretou Jack Dawson em 'Titanic'?",
+        "a": "Leonardo DiCaprio",
+        "w": [
+          "Brad Pitt",
+          "Tom Cruise",
+          "Matt Damon"
+        ],
+        "d": 2
+      },
+      {
+        "q": "Qual filme sul-coreano ganhou o Oscar de Melhor Filme em 2020?",
+        "a": "Parasita",
+        "w": [
+          "Roma",
+          "Green Book",
+          "A Forma da Água"
+        ],
+        "d": 2
+      },
+      {
+        "q": "Quem dirigiu o filme 'Pulp Fiction'?",
+        "a": "Quentin Tarantino",
+        "w": [
+          "Martin Scorsese",
+          "David Fincher",
+          "Guy Ritchie"
+        ],
+        "d": 2
+      },
+      {
+        "q": "Qual plataforma de streaming lançou a série 'Stranger Things'?",
+        "a": "Netflix",
+        "w": [
+          "HBO",
+          "Amazon Prime Video",
+          "Disney+"
+        ],
+        "d": 2
+      },
+      {
+        "q": "Qual série de TV é ambientada no continente fictício de Westeros?",
+        "a": "Game of Thrones",
+        "w": [
+          "Vikings",
+          "The Witcher",
+          "O Senhor dos Anéis: Os Anéis de Poder"
+        ],
+        "d": 2
+      },
+      {
+        "q": "Em 'Friends', em qual cidade moram os personagens?",
+        "a": "Nova York",
+        "w": [
+          "Los Angeles",
+          "Chicago",
+          "Boston"
+        ],
+        "d": 2
+      },
+      {
+        "q": "Qual atriz interpretou Hermione nos filmes de Harry Potter?",
+        "a": "Emma Watson",
+        "w": [
+          "Emma Stone",
+          "Anne Hathaway",
+          "Keira Knightley"
+        ],
+        "d": 2
+      },
+      {
+        "q": "Qual filme de 1994 mostra Tom Hanks contando sua vida sentado num banco de praça?",
+        "a": "Forrest Gump",
+        "w": [
+          "À Espera de um Milagre",
+          "O Resgate do Soldado Ryan",
+          "Náufrago"
+        ],
+        "d": 2
+      },
+      {
+        "q": "Qual é o nome do jornalista que é o alter ego do Super-Homem?",
+        "a": "Clark Kent",
+        "w": [
+          "Bruce Wayne",
+          "Peter Parker",
+          "Barry Allen"
+        ],
+        "d": 2
+      },
+      {
+        "q": "Qual é o filme de maior bilheteria da história do cinema (sem corrigir a inflação)?",
+        "a": "Avatar (2009)",
+        "w": [
+          "Vingadores: Ultimato",
+          "Titanic",
+          "Star Wars: O Despertar da Força"
+        ],
+        "d": 3
+      },
+      {
+        "q": "Qual ator interpretou o Coringa em 'Batman: O Cavaleiro das Trevas'?",
+        "a": "Heath Ledger",
+        "w": [
+          "Joaquin Phoenix",
+          "Jared Leto",
+          "Jack Nicholson"
+        ],
+        "d": 3
+      },
+      {
+        "q": "Quem compôs a trilha sonora clássica de 'Star Wars'?",
+        "a": "John Williams",
+        "w": [
+          "Hans Zimmer",
+          "Ennio Morricone",
+          "Danny Elfman"
+        ],
+        "d": 3
+      },
+      {
+        "q": "Qual diretor é conhecido como o 'mestre do suspense'?",
+        "a": "Alfred Hitchcock",
+        "w": [
+          "Stanley Kubrick",
+          "Orson Welles",
+          "Billy Wilder"
+        ],
+        "d": 3
+      },
+      {
+        "q": "Qual é o nome do pai do peixinho Nemo em 'Procurando Nemo'?",
+        "a": "Marlin",
+        "w": [
+          "Merlin",
+          "Martin",
+          "Nigel"
+        ],
+        "d": 3
+      },
+      {
+        "q": "Em 'O Poderoso Chefão', qual é o nome da família mafiosa central?",
+        "a": "Corleone",
+        "w": [
+          "Soprano",
+          "Gambino",
+          "Lucchese"
+        ],
+        "d": 3
+      },
+      {
+        "q": "Qual série de TV acompanha os irmãos caçadores Sam e Dean Winchester?",
+        "a": "Supernatural",
+        "w": [
+          "The Walking Dead",
+          "Arquivo X",
+          "Grimm"
+        ],
+        "d": 3
+      }
+    ]
+  },
+  "qi": [
+    {
+      "q": "Complete a sequência: 2, 4, 8, 16, ?",
+      "a": "32",
+      "w": [
+        "20",
+        "24",
+        "18"
+      ],
+      "d": 1
+    },
+    {
+      "q": "Complete a sequência: 7, 14, 21, 28, ?",
+      "a": "35",
+      "w": [
+        "31",
+        "33",
+        "42"
+      ],
+      "d": 1
+    },
+    {
+      "q": "Qual é o intruso?",
+      "fig": "🍎 🍌 🥕 🍇",
+      "a": "A cenoura",
+      "w": [
+        "A maçã",
+        "A banana",
+        "A uva"
+      ],
+      "d": 1
+    },
+    {
+      "q": "Qual é o intruso?",
+      "fig": "🔴 🔴 🔵 🔴 🔴",
+      "a": "O círculo azul",
+      "w": [
+        "O primeiro círculo",
+        "O último círculo",
+        "Todos são iguais"
+      ],
+      "d": 1
+    },
+    {
+      "q": "Qual figura completa o padrão?",
+      "fig": "⭐ 🌙 ⭐ 🌙 ⭐ ?",
+      "a": "🌙 Lua",
+      "w": [
+        "⭐ Estrela",
+        "☀️ Sol",
+        "☁️ Nuvem"
+      ],
+      "d": 1
+    },
+    {
+      "q": "Professor está para escola assim como médico está para...",
+      "a": "Hospital",
+      "w": [
+        "Paciente",
+        "Remédio",
+        "Doença"
+      ],
+      "d": 1
+    },
+    {
+      "q": "Água está para sede assim como comida está para...",
+      "a": "Fome",
+      "w": [
+        "Prato",
+        "Cozinha",
+        "Sabor"
+      ],
+      "d": 1
+    },
+    {
+      "q": "Maria é mais alta que João. João é mais alto que Pedro. Quem é o mais baixo?",
+      "a": "Pedro",
+      "w": [
+        "Maria",
+        "João",
+        "É impossível saber"
+      ],
+      "d": 1
+    },
+    {
+      "q": "Se todos os zogs são zigs, e o objeto X é um zog, então X é...",
+      "a": "Um zig",
+      "w": [
+        "Um zag",
+        "Um zog maior",
+        "Não dá para saber"
+      ],
+      "d": 1
+    },
+    {
+      "q": "Complete a sequência: 1, 1, 2, 3, 5, 8, ?",
+      "a": "13",
+      "w": [
+        "11",
+        "10",
+        "15"
+      ],
+      "d": 2
+    },
+    {
+      "q": "Complete a sequência: 81, 27, 9, 3, ?",
+      "a": "1",
+      "w": [
+        "0",
+        "2",
+        "6"
+      ],
+      "d": 2
+    },
+    {
+      "q": "Qual número NÃO pertence ao grupo? 2, 3, 5, 7, 9, 11",
+      "a": "9",
+      "w": [
+        "2",
+        "7",
+        "11"
+      ],
+      "d": 2
+    },
+    {
+      "q": "Se ontem foi sexta-feira, que dia da semana será depois de amanhã?",
+      "a": "Segunda-feira",
+      "w": [
+        "Domingo",
+        "Terça-feira",
+        "Sábado"
+      ],
+      "d": 2
+    },
+    {
+      "q": "Numa corrida, você ultrapassa a pessoa que está em 2º lugar. Em que lugar você fica?",
+      "a": "2º lugar",
+      "w": [
+        "1º lugar",
+        "3º lugar",
+        "Último lugar"
+      ],
+      "d": 2
+    },
+    {
+      "q": "Há 3 maçãs na mesa e você tira 2. Com quantas maçãs VOCÊ fica?",
+      "a": "2",
+      "w": [
+        "1",
+        "3",
+        "0"
+      ],
+      "d": 2
+    },
+    {
+      "q": "Quantos meses do ano têm pelo menos 28 dias?",
+      "a": "Todos os 12",
+      "w": [
+        "Apenas 1",
+        "Apenas 2",
+        "Apenas 6"
+      ],
+      "d": 2
+    },
+    {
+      "q": "Qual é o intruso? Ouvir, enxergar, correr, cheirar",
+      "a": "Correr",
+      "w": [
+        "Ouvir",
+        "Enxergar",
+        "Cheirar"
+      ],
+      "d": 2
+    },
+    {
+      "q": "Livro está para páginas assim como parede está para...",
+      "a": "Tijolos",
+      "w": [
+        "Tinta",
+        "Casa",
+        "Janela"
+      ],
+      "d": 2
+    },
+    {
+      "q": "Relógio está para tempo assim como termômetro está para...",
+      "a": "Temperatura",
+      "w": [
+        "Clima",
+        "Vidro",
+        "Febre"
+      ],
+      "d": 2
+    },
+    {
+      "q": "Qual figura completa o padrão?",
+      "fig": "🔺 🔺 ⬜ 🔺 🔺 ⬜ ?",
+      "a": "🔺 Triângulo",
+      "w": [
+        "⬜ Quadrado",
+        "🔵 Círculo",
+        "⭐ Estrela"
+      ],
+      "d": 2
+    },
+    {
+      "q": "Complete a sequência: 3, 6, 11, 18, 27, ?",
+      "a": "38",
+      "w": [
+        "36",
+        "40",
+        "35"
+      ],
+      "d": 3
+    },
+    {
+      "q": "Complete a sequência: 100, 95, 85, 70, 50, ?",
+      "a": "25",
+      "w": [
+        "30",
+        "20",
+        "35"
+      ],
+      "d": 3
+    },
+    {
+      "q": "Complete a sequência de letras: A, C, F, J, O, ?",
+      "a": "U",
+      "w": [
+        "S",
+        "T",
+        "V"
+      ],
+      "d": 3
+    },
+    {
+      "q": "Se 5 máquinas produzem 5 peças em 5 minutos, em quantos minutos 100 máquinas produzem 100 peças?",
+      "a": "5 minutos",
+      "w": [
+        "100 minutos",
+        "20 minutos",
+        "1 minuto"
+      ],
+      "d": 3
+    },
+    {
+      "q": "Um livro custa R$ 10 mais a metade do seu próprio preço. Quanto ele custa?",
+      "a": "R$ 20",
+      "w": [
+        "R$ 15",
+        "R$ 25",
+        "R$ 12"
+      ],
+      "d": 3
+    },
+    {
+      "q": "Qual é o intruso? 16, 25, 36, 48, 64",
+      "a": "48",
+      "w": [
+        "36",
+        "64",
+        "25"
+      ],
+      "d": 3
+    },
+    {
+      "q": "O pai do Carlos é filho do meu pai, mas não é meu irmão. Quem é ele?",
+      "a": "Sou eu mesmo",
+      "w": [
+        "Meu tio",
+        "Meu avô",
+        "Meu primo"
+      ],
+      "d": 3
+    },
+    {
+      "q": "Com A=1, B=2, C=3 e assim por diante, qual é a soma das letras de MAR? (M=13, A=1, R=18)",
+      "a": "32",
+      "w": [
+        "30",
+        "28",
+        "34"
+      ],
+      "d": 3
+    },
+    {
+      "q": "Qual figura completa o padrão?",
+      "fig": "🟡 🔵 🟡 🔵 🔵 🟡 🔵 🔵 🔵 ?",
+      "a": "🟡 Amarelo",
+      "w": [
+        "🔵 Azul",
+        "🟢 Verde",
+        "🔴 Vermelho"
+      ],
+      "d": 3
+    },
+    {
+      "q": "Na palavra AMOR, trocando cada letra pela SEGUINTE do alfabeto, o que obtemos?",
+      "a": "BNPS",
+      "w": [
+        "BNPT",
+        "AMPS",
+        "CNPS"
+      ],
+      "d": 3
+    }
+  ]
+}
