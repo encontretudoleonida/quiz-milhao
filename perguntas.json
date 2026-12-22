@@ -1,5 +1,5 @@
 {
-  "versao": 1,
+  "versao": 2,
   "atualizadoEm": "2026-12-22",
   "temas": {
     "historia": [
@@ -252,6 +252,26 @@
           "Áustria e Prússia"
         ],
         "d": 3
+      },
+      {
+        "q": "Qual civilização antiga construiu as pirâmides de Gizé, no Egito?",
+        "a": "Os egípcios",
+        "w": [
+          "Os romanos",
+          "Os maias",
+          "Os gregos"
+        ],
+        "d": 1
+      },
+      {
+        "q": "Em que ano o homem pisou na Lua pela primeira vez, na missão Apollo 11?",
+        "a": "1969",
+        "w": [
+          "1959",
+          "1975",
+          "1981"
+        ],
+        "d": 2
       }
     ],
     "geografia": [
@@ -502,6 +522,26 @@
           "Deserto do Saara",
           "Deserto de Gobi",
           "Deserto da Namíbia"
+        ],
+        "d": 3
+      },
+      {
+        "q": "Qual é o rio mais extenso que corta o território brasileiro de oeste a leste até o Atlântico?",
+        "a": "Rio Amazonas",
+        "w": [
+          "Rio São Francisco",
+          "Rio Paraná",
+          "Rio Tocantins"
+        ],
+        "d": 1
+      },
+      {
+        "q": "Qual país da América do Sul tem o espanhol e o guarani como línguas oficiais?",
+        "a": "Paraguai",
+        "w": [
+          "Bolívia",
+          "Uruguai",
+          "Equador"
         ],
         "d": 3
       }
@@ -756,6 +796,26 @@
           "1 milhão de km/s"
         ],
         "d": 3
+      },
+      {
+        "q": "Qual gás as plantas absorvem da atmosfera para realizar a fotossíntese?",
+        "a": "Dióxido de carbono",
+        "w": [
+          "Oxigênio",
+          "Nitrogênio",
+          "Hidrogênio"
+        ],
+        "d": 1
+      },
+      {
+        "q": "Quantos ossos tem, aproximadamente, o corpo de um ser humano adulto?",
+        "a": "206",
+        "w": [
+          "106",
+          "306",
+          "412"
+        ],
+        "d": 2
       }
     ],
     "esportes": [
@@ -1008,6 +1068,26 @@
           "40 voltas"
         ],
         "d": 3
+      },
+      {
+        "q": "Em qual esporte a partida é disputada em sets e a bola não pode tocar o chão do próprio lado duas vezes seguidas?",
+        "a": "Vôlei",
+        "w": [
+          "Basquete",
+          "Handebol",
+          "Tênis de mesa"
+        ],
+        "d": 1
+      },
+      {
+        "q": "Quantos jogadores de um time de futebol ficam em campo ao mesmo tempo, incluindo o goleiro?",
+        "a": "11",
+        "w": [
+          "9",
+          "10",
+          "12"
+        ],
+        "d": 1
       }
     ],
     "cinema": [
@@ -1260,6 +1340,26 @@
           "Grimm"
         ],
         "d": 3
+      },
+      {
+        "q": "Qual animação da Pixar se passa em grande parte dentro da mente de uma menina chamada Riley?",
+        "a": "Divertida Mente",
+        "w": [
+          "Viva – A Vida é uma Festa",
+          "Procurando Nemo",
+          "Os Incríveis"
+        ],
+        "d": 2
+      },
+      {
+        "q": "Quem interpreta o personagem Jack Dawson no filme Titanic, de 1997?",
+        "a": "Leonardo DiCaprio",
+        "w": [
+          "Brad Pitt",
+          "Tom Cruise",
+          "Matt Damon"
+        ],
+        "d": 2
       }
     ]
   },
@@ -1566,6 +1666,26 @@
         "BNPT",
         "AMPS",
         "CNPS"
+      ],
+      "d": 3
+    },
+    {
+      "q": "Qual número completa a sequência: 3, 6, 12, 24, 48, ...?",
+      "a": "96",
+      "w": [
+        "72",
+        "60",
+        "84"
+      ],
+      "d": 1
+    },
+    {
+      "q": "Se todos os bloops são razzies e todos os razzies são lazzies, então todos os bloops são necessariamente lazzies. Essa conclusão é:",
+      "a": "Verdadeira",
+      "w": [
+        "Falsa",
+        "Impossível de saber",
+        "Verdadeira só às vezes"
       ],
       "d": 3
     }
