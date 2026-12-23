@@ -1,6 +1,6 @@
 {
-  "versao": 2,
-  "atualizadoEm": "2026-12-22",
+  "versao": 4,
+  "atualizadoEm": "2026-12-23",
   "temas": {
     "historia": [
       {
@@ -270,6 +270,26 @@
           "1959",
           "1975",
           "1981"
+        ],
+        "d": 2
+      },
+      {
+        "q": "Qual império construiu a Muralha da China ao longo de vários séculos para se proteger de invasões do norte?",
+        "a": "Império Chinês",
+        "w": [
+          "Império Romano",
+          "Império Persa",
+          "Império Mongol"
+        ],
+        "d": 1
+      },
+      {
+        "q": "Em 1888, qual lei assinada pela Princesa Isabel aboliu oficialmente a escravidão no Brasil?",
+        "a": "Lei Áurea",
+        "w": [
+          "Lei do Ventre Livre",
+          "Lei Eusébio de Queirós",
+          "Lei dos Sexagenários"
         ],
         "d": 2
       }
@@ -544,6 +564,26 @@
           "Equador"
         ],
         "d": 3
+      },
+      {
+        "q": "O Estreito de Gibraltar separa quais dois continentes?",
+        "a": "Europa e África",
+        "w": [
+          "Europa e Ásia",
+          "África e Ásia",
+          "América do Norte e América do Sul"
+        ],
+        "d": 1
+      },
+      {
+        "q": "Qual cordilheira, a mais alta do mundo, abriga o Monte Everest?",
+        "a": "Himalaia",
+        "w": [
+          "Andes",
+          "Alpes",
+          "Montanhas Rochosas"
+        ],
+        "d": 1
       }
     ],
     "ciencias": [
@@ -816,6 +856,26 @@
           "412"
         ],
         "d": 2
+      },
+      {
+        "q": "Qual planeta do Sistema Solar é conhecido por seus grandes anéis formados de gelo e rocha?",
+        "a": "Saturno",
+        "w": [
+          "Júpiter",
+          "Netuno",
+          "Marte"
+        ],
+        "d": 1
+      },
+      {
+        "q": "Qual é o símbolo químico do ouro na tabela periódica?",
+        "a": "Au",
+        "w": [
+          "Ag",
+          "Or",
+          "Gd"
+        ],
+        "d": 3
       }
     ],
     "esportes": [
@@ -1088,6 +1148,26 @@
           "12"
         ],
         "d": 1
+      },
+      {
+        "q": "Em qual esporte os atletas usam uma raquete e um objeto leve chamado peteca?",
+        "a": "Badminton",
+        "w": [
+          "Squash",
+          "Tênis de mesa",
+          "Críquete"
+        ],
+        "d": 2
+      },
+      {
+        "q": "Quantos minutos dura, no total regulamentar sem prorrogação, uma partida de basquete da NBA dividida em quatro quartos de 12 minutos?",
+        "a": "48 minutos",
+        "w": [
+          "40 minutos",
+          "60 minutos",
+          "44 minutos"
+        ],
+        "d": 2
       }
     ],
     "cinema": [
@@ -1358,6 +1438,26 @@
           "Brad Pitt",
           "Tom Cruise",
           "Matt Damon"
+        ],
+        "d": 2
+      },
+      {
+        "q": "Qual filme de animação conta a história de um peixe-palhaço chamado Marlin em busca do filho Nemo?",
+        "a": "Procurando Nemo",
+        "w": [
+          "O Rei Leão",
+          "Shrek",
+          "Toy Story"
+        ],
+        "d": 1
+      },
+      {
+        "q": "Na saga Star Wars, qual é o nome da nave pilotada por Han Solo?",
+        "a": "Millennium Falcon",
+        "w": [
+          "Enterprise",
+          "Nostromo",
+          "Serenity"
         ],
         "d": 2
       }
@@ -1688,6 +1788,26 @@
         "Verdadeira só às vezes"
       ],
       "d": 3
+    },
+    {
+      "q": "Qual número completa a sequência: 1, 4, 9, 16, 25, ...?",
+      "a": "36",
+      "w": [
+        "30",
+        "32",
+        "49"
+      ],
+      "d": 2
+    },
+    {
+      "q": "Qual palavra é a intrusa do grupo: maçã, banana, laranja, batata?",
+      "a": "Batata",
+      "w": [
+        "Maçã",
+        "Banana",
+        "Laranja"
+      ],
+      "d": 1
     }
   ]
 }
