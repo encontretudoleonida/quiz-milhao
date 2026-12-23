@@ -74,17 +74,34 @@
   .tema.sel{ border-color:var(--dourado); background:rgba(245,197,66,.18); color:var(--dourado2); }
   .tema.qi{ grid-column:1 / -1; border-color:rgba(180,120,255,.5); }
   .tema.qi.sel{ border-color:#c99aff; background:rgba(150,80,255,.2); color:#e3c8ff; }
-  .qbar{ display:flex; justify-content:space-between; align-items:center; font-size:13px; color:var(--cinza); margin-bottom:8px; }
+  .qbar{ display:flex; justify-content:space-between; align-items:center; gap:10px; font-size:13px; color:var(--cinza); margin-bottom:10px; }
   .qbar .val{ color:var(--dourado); font-weight:800; }
+  .qinfo{ line-height:1.45; }
+  .premio-pill{ display:inline-flex; align-items:center; gap:6px; padding:7px 14px; border-radius:999px; white-space:nowrap;
+    background:linear-gradient(180deg, var(--dourado2), var(--dourado) 60%, #d4a017); color:#231a00;
+    font-size:13px; font-weight:800; letter-spacing:.5px; text-transform:uppercase;
+    box-shadow:0 3px 0 #8a6408, 0 6px 14px rgba(0,0,0,.4); }
+  .premio-pill b{ font-size:19px; font-weight:900; }
+  .timer-badge{ position:relative; width:62px; height:62px; flex:0 0 auto; }
+  .timer-badge svg{ display:block; width:62px; height:62px; transform:rotate(-90deg); }
+  .timer-badge .ring-bg{ fill:rgba(0,0,0,.35); stroke:rgba(255,255,255,.18); stroke-width:5; }
+  #timer-ring{ fill:none; stroke:var(--dourado); stroke-width:5; stroke-linecap:round;
+    stroke-dasharray:163.4; stroke-dashoffset:0; transition:stroke-dashoffset .15s linear, stroke .3s; }
+  #timer-num{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    font-size:25px; font-weight:900; color:var(--dourado); }
+  .timer-badge.low #timer-ring{ stroke:var(--vermelho); }
+  .timer-badge.low #timer-num{ color:#ff8f9a; animation:pulso 1s ease-in-out infinite; }
+  @keyframes pulso{ 0%,100%{ transform:scale(1);} 50%{ transform:scale(1.22);} }
   #timer-wrap{ height:14px; background:rgba(0,0,0,.45); border-radius:8px; overflow:hidden; border:1px solid rgba(255,255,255,.2); }
   #timer-bar{ height:100%; width:100%; background:linear-gradient(90deg, var(--verde), var(--dourado)); transition:width .2s linear; }
   #timer-bar.low{ background:linear-gradient(90deg, var(--vermelho), #ff7b54); }
-  #timer-num{ font-size:30px; font-weight:900; color:var(--dourado); min-width:52px; text-align:right; }
-  .pergunta{ font-size:clamp(19px,5.4vw,24px); font-weight:700; line-height:1.35; text-align:center;
-    padding:18px 14px; margin:14px 0 6px; background:rgba(0,0,0,.35); border:1px solid rgba(245,197,66,.4); border-radius:14px; }
+  #scr-game.on{ display:flex; flex-direction:column; min-height:100%; }
+  .pergunta{ font-size:clamp(21px,6vw,27px); font-weight:800; line-height:1.35; text-align:center;
+    padding:26px 16px; margin:16px 0 4px; background:rgba(0,0,0,.35); border:1px solid rgba(245,197,66,.4); border-radius:14px;
+    box-shadow:0 8px 24px rgba(0,0,0,.3); }
   .pergunta .fig{ font-size:34px; letter-spacing:6px; display:block; margin-top:8px; }
-  .opts{ display:flex; flex-direction:column; gap:10px; margin-top:10px; }
-  .opt{ display:flex; align-items:center; gap:12px; width:100%; text-align:left; padding:15px 14px; font-size:17px; font-weight:600;
+  .opts{ display:flex; flex-direction:column; gap:12px; margin-top:12px; flex:1 1 auto; justify-content:center; }
+  .opt{ display:flex; align-items:center; gap:12px; width:100%; text-align:left; padding:17px 14px; font-size:17px; font-weight:600;
     color:#fff; background:linear-gradient(180deg,#22398f,#16266a); border:2px solid rgba(255,255,255,.28); border-radius:12px; cursor:pointer; }
   .opt .letra{ flex:0 0 auto; width:32px; height:32px; border-radius:50%; background:var(--dourado); color:#231a00;
     display:flex; align-items:center; justify-content:center; font-weight:900; }
@@ -176,9 +193,15 @@
   <!-- JOGO -->
   <section id="scr-game" class="screen">
     <div class="qbar">
-      <span>Pergunta <b class="val" id="q-num">1/12</b> • <span id="q-tema">Geral</span></span>
-      <span>Prêmio: <b class="val" id="q-val">100</b> pts</span>
-      <span id="timer-num">20</span>
+      <span class="qinfo">Pergunta <b class="val" id="q-num">1/12</b><br><span id="q-tema">Geral</span></span>
+      <span class="premio-pill">🏆 Prêmio <b id="q-val">100</b> pts</span>
+      <span class="timer-badge" id="timer-badge">
+        <svg viewBox="0 0 62 62" aria-hidden="true">
+          <circle class="ring-bg" cx="31" cy="31" r="26"></circle>
+          <circle id="timer-ring" cx="31" cy="31" r="26"></circle>
+        </svg>
+        <span id="timer-num">20</span>
+      </span>
     </div>
     <div id="timer-wrap"><div id="timer-bar"></div></div>
     <div class="pergunta" id="q-text">…</div>
@@ -568,11 +591,18 @@ function pararTimer(){ if(V.int){ clearInterval(V.int); V.int=null; } }
 function iniciarTimer(){
   pararTimer(); V.lastTick = 99;
   const bar = $('#timer-bar'), num = $('#timer-num');
+  const ring = $('#timer-ring'), badge = $('#timer-badge');
+  const CIRC = 163.4;   // circunferência do anel do timer (r=26)
+  if(ring){ ring.style.strokeDasharray = CIRC; ring.style.strokeDashoffset = 0; }
+  if(badge) badge.classList.remove('low');
   V.int = setInterval(()=>{
     const rest = Math.max(0, V.end - Date.now());
     const seg = Math.ceil(rest/1000);
-    bar.style.width = (rest/(QTEMPO*1000)*100) + '%';
+    const frac = Math.max(0, Math.min(1, rest/(QTEMPO*1000)));
+    bar.style.width = (frac*100) + '%';
     bar.classList.toggle('low', rest <= 5000);
+    if(ring) ring.style.strokeDashoffset = (CIRC * (1 - frac)).toFixed(1);
+    if(badge) badge.classList.toggle('low', rest <= 5000);
     num.textContent = seg;
     if(seg <= 5 && seg >= 1 && seg !== V.lastTick){ V.lastTick = seg; SFX.tick(); }
     if(rest <= 0) pararTimer();
@@ -924,12 +954,17 @@ function gerarStoriesCanvas(cfg){
   const cv = document.createElement('canvas');
   cv.width = 1080; cv.height = 1920;
   const ctx = cv.getContext('2d');
+  const F = '\'Segoe UI\', system-ui, sans-serif';
   const grad = ctx.createLinearGradient(0, 0, 0, 1920);
   grad.addColorStop(0, '#1b3296'); grad.addColorStop(0.45, '#12236b'); grad.addColorStop(1, '#0a1440');
   ctx.fillStyle = grad; ctx.fillRect(0, 0, 1080, 1920);
   ctx.fillStyle = 'rgba(255,255,255,0.45)';
   [[120,180],[950,140],[200,560],[900,640],[80,1100],[990,1200],[160,1500],[920,1560],[540,90],[60,820],[1010,860]]
     .forEach(([x, y]) => { ctx.beginPath(); ctx.arc(x, y, 4, 0, 7); ctx.fill(); });
+  // brilho de palco atrás do herói da arte
+  const glow = ctx.createRadialGradient(540, 820, 60, 540, 820, 580);
+  glow.addColorStop(0, 'rgba(245,197,66,0.20)'); glow.addColorStop(1, 'rgba(245,197,66,0)');
+  ctx.fillStyle = glow; ctx.fillRect(0, 220, 1080, 1280);
   ctx.strokeStyle = '#f5c542'; ctx.lineWidth = 6;
   if (ctx.roundRect){ ctx.beginPath(); ctx.roundRect(36, 36, 1008, 1848, 36); ctx.stroke(); }
   else ctx.strokeRect(36, 36, 1008, 1848);
@@ -937,40 +972,68 @@ function gerarStoriesCanvas(cfg){
   ctx.fillStyle = '#f5c542';
   fonteQueCabe(ctx, 'QUIZ MILIONÁRIO', 940, 96, '900');
   ctx.fillText('QUIZ MILIONÁRIO', 540, 196);
-  ctx.fillStyle = '#b9c2e8'; ctx.font = '600 38px \'Segoe UI\', system-ui, sans-serif';
+  ctx.fillStyle = '#b9c2e8'; ctx.font = '600 38px ' + F;
   try { ctx.letterSpacing = '16px'; } catch(e) {}
   ctx.fillText('ONLINE', 540, 262);
   try { ctx.letterSpacing = '0px'; } catch(e) {}
-  ctx.fillStyle = '#ffffff';
-  fonteQueCabe(ctx, cfg.secao, 940, 58, '800');
-  ctx.fillText(cfg.secao, 540, 392);
-  let y = 540;
+  // selo do modo em pílula dourada
+  ctx.font = '800 52px ' + F;
+  const sw = Math.min(940, ctx.measureText(cfg.secao).width + 96);
+  ctx.fillStyle = 'rgba(245,197,66,0.14)';
+  if (ctx.roundRect){ ctx.beginPath(); ctx.roundRect(540 - sw/2, 322, sw, 98, 49); ctx.fill(); }
+  else ctx.fillRect(540 - sw/2, 322, sw, 98);
+  ctx.strokeStyle = '#f5c542'; ctx.lineWidth = 3;
+  if (ctx.roundRect){ ctx.beginPath(); ctx.roundRect(540 - sw/2, 322, sw, 98, 49); ctx.stroke(); }
+  else ctx.strokeRect(540 - sw/2, 322, sw, 98);
+  ctx.fillStyle = '#ffdf7e';
+  fonteQueCabe(ctx, cfg.secao, sw - 70, 52, '800');
+  ctx.fillText(cfg.secao, 540, 388);
+  let y = 592;
   if (cfg.destaque){
-    ctx.fillStyle = '#b9c2e8';
-    fonteQueCabe(ctx, cfg.destaque.rotulo, 940, 40, '700');
-    ctx.fillText(cfg.destaque.rotulo, 540, y); y += 108;
-    ctx.fillStyle = '#f5c542';
-    fonteQueCabe(ctx, cfg.destaque.nome, 940, 92, '900');
-    ctx.fillText(cfg.destaque.nome, 540, y); y += 84;
+    // HERÓI DA ARTE: troféu grande, nome gigante dourado com brilho,
+    // pontos em pílula dourada — o vencedor domina o cartaz.
+    ctx.font = '150px ' + F;
     ctx.fillStyle = '#ffffff';
-    fonteQueCabe(ctx, cfg.destaque.pontosTxt, 940, 56, '800');
-    ctx.fillText(cfg.destaque.pontosTxt, 540, y); y += 96;
+    ctx.fillText('🏆', 540, y); y += 82;
+    ctx.fillStyle = '#b9c2e8';
+    try { ctx.letterSpacing = '10px'; } catch(e) {}
+    fonteQueCabe(ctx, cfg.destaque.rotulo, 940, 42, '700');
+    ctx.fillText(cfg.destaque.rotulo, 540, y);
+    try { ctx.letterSpacing = '0px'; } catch(e) {}
+    y += 122;
+    ctx.save();
+    ctx.shadowColor = 'rgba(245,197,66,0.55)'; ctx.shadowBlur = 34;
+    ctx.fillStyle = '#f5c542';
+    fonteQueCabe(ctx, cfg.destaque.nome, 940, 118, '900');
+    ctx.fillText(cfg.destaque.nome, 540, y);
+    ctx.restore();
+    y += 74;
+    const ptsTxt = String(cfg.destaque.pontosTxt).toUpperCase();
+    ctx.font = '900 62px ' + F;
+    const pw = Math.min(940, ctx.measureText(ptsTxt).width + 110);
+    const pgrad = ctx.createLinearGradient(0, y, 0, y + 108);
+    pgrad.addColorStop(0, '#ffdf7e'); pgrad.addColorStop(0.6, '#f5c542'); pgrad.addColorStop(1, '#d4a017');
+    ctx.fillStyle = pgrad;
+    if (ctx.roundRect){ ctx.beginPath(); ctx.roundRect(540 - pw/2, y, pw, 108, 54); ctx.fill(); }
+    else ctx.fillRect(540 - pw/2, y, pw, 108);
+    ctx.fillStyle = '#231a00';
+    ctx.fillText(ptsTxt, 540, y + 76);
+    y += 108 + 56;
     if (cfg.destaque.qi != null){
       const txt = '🧠 QI ESTIMADO: ' + cfg.destaque.qi;
-      ctx.font = '800 58px \'Segoe UI\', system-ui, sans-serif';
+      ctx.font = '800 56px ' + F;
       const w = Math.min(940, ctx.measureText(txt).width + 90);
       ctx.fillStyle = 'rgba(150,80,255,0.30)';
-      if (ctx.roundRect){ ctx.beginPath(); ctx.roundRect(540 - w/2, y - 62, w, 104, 52); ctx.fill(); }
-      else ctx.fillRect(540 - w/2, y - 62, w, 104);
+      if (ctx.roundRect){ ctx.beginPath(); ctx.roundRect(540 - w/2, y, w, 100, 50); ctx.fill(); }
+      else ctx.fillRect(540 - w/2, y, w, 100);
       ctx.strokeStyle = '#c99aff'; ctx.lineWidth = 3;
-      if (ctx.roundRect){ ctx.beginPath(); ctx.roundRect(540 - w/2, y - 62, w, 104, 52); ctx.stroke(); }
+      if (ctx.roundRect){ ctx.beginPath(); ctx.roundRect(540 - w/2, y, w, 100, 50); ctx.stroke(); }
       ctx.fillStyle = '#e3c8ff';
-      ctx.fillText(txt, 540, y + 12);
-      y += 150;
+      ctx.fillText(txt, 540, y + 68);
+      y += 100 + 44;
     }
   }
-  y += 30;
-  ctx.fillStyle = 'rgba(245,197,66,0.55)'; ctx.fillRect(240, y, 600, 3); y += 92;
+  ctx.fillStyle = 'rgba(245,197,66,0.55)'; ctx.fillRect(240, y, 600, 3); y += 90;
   (cfg.linhas || []).slice(0, 6).forEach(l => {
     ctx.fillStyle = '#ffffff';
     fonteQueCabe(ctx, l, 940, 47, '700');
@@ -980,7 +1043,7 @@ function gerarStoriesCanvas(cfg){
   ctx.fillStyle = '#f5c542';
   fonteQueCabe(ctx, 'encontretudoleonida.github.io/quiz-milhao', 940, 42, '800');
   ctx.fillText('encontretudoleonida.github.io/quiz-milhao', 540, 1752);
-  ctx.fillStyle = '#b9c2e8'; ctx.font = '600 36px \'Segoe UI\', system-ui, sans-serif';
+  ctx.fillStyle = '#b9c2e8'; ctx.font = '600 36px ' + F;
   ctx.fillText('Criado por Bryan Rodrigues', 540, 1824);
   return cv;
 }
