@@ -1,6 +1,6 @@
 {
-  "versao": 4,
-  "atualizadoEm": "2026-12-23",
+  "versao": 5,
+  "atualizadoEm": "2026-12-24",
   "temas": {
     "historia": [
       {
@@ -290,6 +290,26 @@
           "Lei do Ventre Livre",
           "Lei Eusébio de Queirós",
           "Lei dos Sexagenários"
+        ],
+        "d": 2
+      },
+      {
+        "q": "O feudalismo foi o sistema social e econômico predominante em qual período da história europeia?",
+        "a": "Idade Média",
+        "w": [
+          "Idade Antiga",
+          "Idade Moderna",
+          "Idade Contemporânea"
+        ],
+        "d": 1
+      },
+      {
+        "q": "Qual povo antigo construiu a cidade de pedra de Machu Picchu, no alto dos Andes peruanos?",
+        "a": "Incas",
+        "w": [
+          "Astecas",
+          "Maias",
+          "Olmecas"
         ],
         "d": 2
       }
@@ -584,6 +604,26 @@
           "Montanhas Rochosas"
         ],
         "d": 1
+      },
+      {
+        "q": "Em qual continente ou região do mundo fica a Nova Zelândia?",
+        "a": "Oceania",
+        "w": [
+          "Ásia",
+          "América do Sul",
+          "África"
+        ],
+        "d": 1
+      },
+      {
+        "q": "Qual é a capital da Suécia?",
+        "a": "Estocolmo",
+        "w": [
+          "Oslo",
+          "Helsinque",
+          "Copenhague"
+        ],
+        "d": 2
       }
     ],
     "ciencias": [
@@ -876,6 +916,26 @@
           "Gd"
         ],
         "d": 3
+      },
+      {
+        "q": "Qual é o maior planeta do Sistema Solar, um gigante gasoso?",
+        "a": "Júpiter",
+        "w": [
+          "Saturno",
+          "Netuno",
+          "Urano"
+        ],
+        "d": 1
+      },
+      {
+        "q": "Como se chama a passagem da água do estado líquido para o estado gasoso?",
+        "a": "Evaporação",
+        "w": [
+          "Condensação",
+          "Solidificação",
+          "Fusão"
+        ],
+        "d": 2
       }
     ],
     "esportes": [
@@ -1168,6 +1228,26 @@
           "44 minutos"
         ],
         "d": 2
+      },
+      {
+        "q": "Qual arte marcial de origem japonesa, cujo nome significa 'caminho suave', usa quimono e faixas coloridas?",
+        "a": "Judô",
+        "w": [
+          "Caratê",
+          "Taekwondo",
+          "Kung fu"
+        ],
+        "d": 1
+      },
+      {
+        "q": "Em qual esporte o jogador usa um taco para rebater a bola e depois corre passando por bases em um campo em formato de diamante?",
+        "a": "Beisebol",
+        "w": [
+          "Golfe",
+          "Críquete",
+          "Hóquei no gelo"
+        ],
+        "d": 2
       }
     ],
     "cinema": [
@@ -1458,6 +1538,26 @@
           "Enterprise",
           "Nostromo",
           "Serenity"
+        ],
+        "d": 2
+      },
+      {
+        "q": "Qual ator interpreta o capitão Jack Sparrow na saga Piratas do Caribe?",
+        "a": "Johnny Depp",
+        "w": [
+          "Orlando Bloom",
+          "Brad Pitt",
+          "Tom Cruise"
+        ],
+        "d": 1
+      },
+      {
+        "q": "Qual estúdio de animação lançou Toy Story, em 1995, o primeiro longa-metragem feito totalmente por computação gráfica?",
+        "a": "Pixar",
+        "w": [
+          "DreamWorks",
+          "Studio Ghibli",
+          "Illumination"
         ],
         "d": 2
       }
@@ -1808,6 +1908,26 @@
         "Laranja"
       ],
       "d": 1
+    },
+    {
+      "q": "Qual figura é a intrusa do grupo: triângulo, quadrado, retângulo e círculo?",
+      "a": "Círculo, pois é a única sem lados retos e sem ângulos",
+      "w": [
+        "Triângulo, pois é o único com três lados",
+        "Quadrado, pois tem todos os lados iguais",
+        "Retângulo, pois tem lados diferentes dois a dois"
+      ],
+      "d": 2
+    },
+    {
+      "q": "Qual número completa a sequência: 100, 90, 81, 73, 66, ... ?",
+      "a": "60",
+      "w": [
+        "58",
+        "59",
+        "61"
+      ],
+      "d": 3
     }
   ]
 }
