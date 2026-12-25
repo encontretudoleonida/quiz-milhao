@@ -1,6 +1,6 @@
 {
-  "versao": 5,
-  "atualizadoEm": "2026-12-24",
+  "versao": 6,
+  "atualizadoEm": "2026-12-25",
   "temas": {
     "historia": [
       {
@@ -312,6 +312,26 @@
           "Olmecas"
         ],
         "d": 2
+      },
+      {
+        "q": "Em que século Johannes Gutenberg desenvolveu a imprensa de tipos móveis na Europa?",
+        "a": "Século XV",
+        "w": [
+          "Século XIII",
+          "Século XVI",
+          "Século XVII"
+        ],
+        "d": 2
+      },
+      {
+        "q": "Qual país foi o primeiro do mundo a conceder o direito de voto às mulheres, em 1893?",
+        "a": "Nova Zelândia",
+        "w": [
+          "Austrália",
+          "Reino Unido",
+          "Estados Unidos"
+        ],
+        "d": 3
       }
     ],
     "geografia": [
@@ -622,6 +642,26 @@
           "Oslo",
           "Helsinque",
           "Copenhague"
+        ],
+        "d": 2
+      },
+      {
+        "q": "Qual é a capital de Portugal?",
+        "a": "Lisboa",
+        "w": [
+          "Porto",
+          "Madri",
+          "Coimbra"
+        ],
+        "d": 1
+      },
+      {
+        "q": "Qual rio forma grande parte da fronteira entre os Estados Unidos e o México?",
+        "a": "Rio Grande",
+        "w": [
+          "Rio Colorado",
+          "Rio Mississippi",
+          "Rio Missouri"
         ],
         "d": 2
       }
@@ -936,6 +976,26 @@
           "Fusão"
         ],
         "d": 2
+      },
+      {
+        "q": "Qual estrutura da célula é conhecida por produzir a maior parte da energia da célula?",
+        "a": "Mitocôndria",
+        "w": [
+          "Núcleo",
+          "Ribossomo",
+          "Lisossomo"
+        ],
+        "d": 2
+      },
+      {
+        "q": "Em aproximadamente quanto tempo a luz do Sol leva para chegar até a Terra?",
+        "a": "Cerca de 8 minutos",
+        "w": [
+          "Cerca de 8 segundos",
+          "Cerca de 1 hora",
+          "Cerca de 24 horas"
+        ],
+        "d": 2
       }
     ],
     "esportes": [
@@ -1248,6 +1308,26 @@
           "Hóquei no gelo"
         ],
         "d": 2
+      },
+      {
+        "q": "Qual prova do atletismo reúne dez modalidades disputadas ao longo de dois dias?",
+        "a": "Decatlo",
+        "w": [
+          "Pentatlo",
+          "Heptatlo",
+          "Triatlo"
+        ],
+        "d": 3
+      },
+      {
+        "q": "Em qual esporte de inverno uma pedra de granito desliza sobre o gelo em direção a um alvo circular?",
+        "a": "Curling",
+        "w": [
+          "Hóquei no gelo",
+          "Bobsled",
+          "Patinação de velocidade"
+        ],
+        "d": 2
       }
     ],
     "cinema": [
@@ -1558,6 +1638,26 @@
           "DreamWorks",
           "Studio Ghibli",
           "Illumination"
+        ],
+        "d": 2
+      },
+      {
+        "q": "Qual vilão de capa preta e máscara é o pai de Luke Skywalker na saga Star Wars?",
+        "a": "Darth Vader",
+        "w": [
+          "Imperador Palpatine",
+          "Darth Maul",
+          "Conde Dookan"
+        ],
+        "d": 1
+      },
+      {
+        "q": "Qual filme de 1975, dirigido por Steven Spielberg, transformou um tubarão na grande ameaça da história?",
+        "a": "Tubarão",
+        "w": [
+          "E.T. – O Extraterrestre",
+          "Jurassic Park: O Parque dos Dinossauros",
+          "Os Caçadores da Arca Perdida"
         ],
         "d": 2
       }
@@ -1928,6 +2028,26 @@
         "61"
       ],
       "d": 3
+    },
+    {
+      "q": "Complete a sequência numérica: 4, 9, 19, 39, 79, ?",
+      "a": "159",
+      "w": [
+        "119",
+        "149",
+        "169"
+      ],
+      "d": 3
+    },
+    {
+      "q": "Complete a sequência de letras: D, F, H, J, L, ?",
+      "a": "N",
+      "w": [
+        "M",
+        "O",
+        "P"
+      ],
+      "d": 2
     }
   ]
 }
