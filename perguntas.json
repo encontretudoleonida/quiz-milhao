@@ -1,6 +1,6 @@
 {
-  "versao": 6,
-  "atualizadoEm": "2026-12-25",
+  "versao": 7,
+  "atualizadoEm": "2026-12-26",
   "temas": {
     "historia": [
       {
@@ -332,6 +332,26 @@
           "Estados Unidos"
         ],
         "d": 3
+      },
+      {
+        "q": "Qual cidade, hoje chamada Istambul, foi a capital do Império Bizantino por mais de mil anos?",
+        "a": "Constantinopla",
+        "w": [
+          "Alexandria",
+          "Atenas",
+          "Antioquia"
+        ],
+        "d": 3
+      },
+      {
+        "q": "Em que ano foi assinada a Declaração de Independência dos Estados Unidos?",
+        "a": "1776",
+        "w": [
+          "1789",
+          "1801",
+          "1750"
+        ],
+        "d": 2
       }
     ],
     "geografia": [
@@ -662,6 +682,26 @@
           "Rio Colorado",
           "Rio Mississippi",
           "Rio Missouri"
+        ],
+        "d": 2
+      },
+      {
+        "q": "Qual é a capital da Noruega, país escandinavo banhado pelo mar do Norte?",
+        "a": "Oslo",
+        "w": [
+          "Estocolmo",
+          "Helsinque",
+          "Reykjavik"
+        ],
+        "d": 1
+      },
+      {
+        "q": "O rio Nilo, um dos mais extensos do mundo, deságua em qual mar?",
+        "a": "Mar Mediterrâneo",
+        "w": [
+          "Mar Vermelho",
+          "Mar Cáspio",
+          "Oceano Índico"
         ],
         "d": 2
       }
@@ -996,6 +1036,26 @@
           "Cerca de 24 horas"
         ],
         "d": 2
+      },
+      {
+        "q": "Qual parte da planta é a principal responsável pela fotossíntese?",
+        "a": "A folha",
+        "w": [
+          "A raiz",
+          "O caule",
+          "A flor"
+        ],
+        "d": 1
+      },
+      {
+        "q": "Qual planeta do Sistema Solar está mais próximo do Sol?",
+        "a": "Mercúrio",
+        "w": [
+          "Vênus",
+          "Marte",
+          "Terra"
+        ],
+        "d": 1
       }
     ],
     "esportes": [
@@ -1328,6 +1388,26 @@
           "Patinação de velocidade"
         ],
         "d": 2
+      },
+      {
+        "q": "Quantos jogadores de cada time de basquete ficam em quadra ao mesmo tempo?",
+        "a": "5",
+        "w": [
+          "6",
+          "7",
+          "4"
+        ],
+        "d": 1
+      },
+      {
+        "q": "Em qual esporte sobre o gelo os jogadores usam tacos para conduzir um disco chamado puck?",
+        "a": "Hóquei no gelo",
+        "w": [
+          "Curling",
+          "Patinação artística",
+          "Esqui alpino"
+        ],
+        "d": 2
       }
     ],
     "cinema": [
@@ -1658,6 +1738,26 @@
           "E.T. – O Extraterrestre",
           "Jurassic Park: O Parque dos Dinossauros",
           "Os Caçadores da Arca Perdida"
+        ],
+        "d": 2
+      },
+      {
+        "q": "Na animação O Rei Leão, quem é o pai do filhote Simba?",
+        "a": "Mufasa",
+        "w": [
+          "Scar",
+          "Rafiki",
+          "Zazu"
+        ],
+        "d": 1
+      },
+      {
+        "q": "Qual animação da Pixar tem como protagonista um pequeno robô que recolhe lixo em uma Terra abandonada?",
+        "a": "WALL-E",
+        "w": [
+          "Up – Altas Aventuras",
+          "Ratatouille",
+          "Monstros S.A."
         ],
         "d": 2
       }
@@ -2046,6 +2146,26 @@
         "M",
         "O",
         "P"
+      ],
+      "d": 2
+    },
+    {
+      "q": "Qual número completa a sequência: 2, 6, 12, 20, 30, ...?",
+      "a": "42",
+      "w": [
+        "40",
+        "44",
+        "38"
+      ],
+      "d": 3
+    },
+    {
+      "q": "Qual é o intruso do grupo: piano, violino, guitarra e trompete?",
+      "a": "Trompete, pois é o único instrumento de sopro",
+      "w": [
+        "Piano, pois é o único com teclas",
+        "Guitarra, pois é a única com seis cordas",
+        "Violino, pois é o único tocado com arco"
       ],
       "d": 2
     }
