@@ -1,6 +1,6 @@
 {
-  "versao": 7,
-  "atualizadoEm": "2026-12-26",
+  "versao": 8,
+  "atualizadoEm": "2026-12-27",
   "temas": {
     "historia": [
       {
@@ -350,6 +350,26 @@
           "1789",
           "1801",
           "1750"
+        ],
+        "d": 2
+      },
+      {
+        "q": "Qual povo antigo construiu o Coliseu de Roma, inaugurado no ano 80 d.C.?",
+        "a": "Os romanos",
+        "w": [
+          "Os gregos",
+          "Os egípcios",
+          "Os persas"
+        ],
+        "d": 1
+      },
+      {
+        "q": "Em qual país europeu começou a Revolução Industrial, no século XVIII?",
+        "a": "Inglaterra",
+        "w": [
+          "França",
+          "Alemanha",
+          "Espanha"
         ],
         "d": 2
       }
@@ -704,6 +724,26 @@
           "Oceano Índico"
         ],
         "d": 2
+      },
+      {
+        "q": "Qual é a capital da Turquia, embora Istambul seja sua cidade mais populosa?",
+        "a": "Ancara",
+        "w": [
+          "Istambul",
+          "Esmirna",
+          "Antália"
+        ],
+        "d": 2
+      },
+      {
+        "q": "Em qual oceano fica a ilha de Madagascar, próxima à costa sudeste da África?",
+        "a": "Oceano Índico",
+        "w": [
+          "Oceano Atlântico",
+          "Oceano Pacífico",
+          "Oceano Ártico"
+        ],
+        "d": 2
       }
     ],
     "ciencias": [
@@ -1056,6 +1096,26 @@
           "Terra"
         ],
         "d": 1
+      },
+      {
+        "q": "Qual cientista formulou a teoria da relatividade geral, publicada em 1915?",
+        "a": "Albert Einstein",
+        "w": [
+          "Isaac Newton",
+          "Niels Bohr",
+          "Galileu Galilei"
+        ],
+        "d": 1
+      },
+      {
+        "q": "Qual partícula do átomo possui carga elétrica negativa e orbita o núcleo?",
+        "a": "Elétron",
+        "w": [
+          "Próton",
+          "Nêutron",
+          "Fóton"
+        ],
+        "d": 2
       }
     ],
     "esportes": [
@@ -1408,6 +1468,26 @@
           "Esqui alpino"
         ],
         "d": 2
+      },
+      {
+        "q": "Quantos jogadores de cada equipe entram em campo no rúgbi union tradicional?",
+        "a": "15 jogadores",
+        "w": [
+          "11 jogadores",
+          "13 jogadores",
+          "7 jogadores"
+        ],
+        "d": 3
+      },
+      {
+        "q": "Em qual esporte de tabuleiro a partida termina com a jogada chamada xeque-mate?",
+        "a": "Xadrez",
+        "w": [
+          "Damas",
+          "Gamão",
+          "Dominó"
+        ],
+        "d": 1
       }
     ],
     "cinema": [
@@ -1760,6 +1840,26 @@
           "Monstros S.A."
         ],
         "d": 2
+      },
+      {
+        "q": "Qual filme de 1995 conta a história de brinquedos que ganham vida quando os humanos não estão olhando?",
+        "a": "Toy Story",
+        "w": [
+          "Shrek",
+          "Procurando Nemo",
+          "Os Incríveis"
+        ],
+        "d": 1
+      },
+      {
+        "q": "Qual diretor brasileiro dirigiu o filme Cidade de Deus, de 2002, ao lado de Kátia Lund?",
+        "a": "Fernando Meirelles",
+        "w": [
+          "Walter Salles",
+          "José Padilha",
+          "Glauber Rocha"
+        ],
+        "d": 3
       }
     ]
   },
@@ -2166,6 +2266,26 @@
         "Piano, pois é o único com teclas",
         "Guitarra, pois é a única com seis cordas",
         "Violino, pois é o único tocado com arco"
+      ],
+      "d": 2
+    },
+    {
+      "q": "Complete a sequência numérica: 5, 10, 20, 40, 80, ...?",
+      "a": "160",
+      "w": [
+        "100",
+        "120",
+        "90"
+      ],
+      "d": 1
+    },
+    {
+      "q": "Qual número completa a sequência de números primos: 2, 3, 5, 7, 11, 13, ...?",
+      "a": "17",
+      "w": [
+        "15",
+        "19",
+        "14"
       ],
       "d": 2
     }
