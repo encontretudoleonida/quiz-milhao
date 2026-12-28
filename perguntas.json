@@ -1,6 +1,6 @@
 {
-  "versao": 8,
-  "atualizadoEm": "2026-12-27",
+  "versao": 9,
+  "atualizadoEm": "2026-12-28",
   "temas": {
     "historia": [
       {
@@ -372,6 +372,26 @@
           "Espanha"
         ],
         "d": 2
+      },
+      {
+        "q": "Em que ano foi assinado o Tratado de Tordesilhas, que dividiu as terras do Novo Mundo entre Portugal e Espanha?",
+        "a": "1494",
+        "w": [
+          "1500",
+          "1492",
+          "1522"
+        ],
+        "d": 2
+      },
+      {
+        "q": "Qual povo antigo construiu a cidade de Petra, famosa pelas fachadas esculpidas diretamente na rocha?",
+        "a": "Os nabateus",
+        "w": [
+          "Os fenícios",
+          "Os hititas",
+          "Os assírios"
+        ],
+        "d": 3
       }
     ],
     "geografia": [
@@ -744,6 +764,26 @@
           "Oceano Ártico"
         ],
         "d": 2
+      },
+      {
+        "q": "Qual é a capital da Islândia, país insular do Atlântico Norte?",
+        "a": "Reykjavik",
+        "w": [
+          "Oslo",
+          "Helsinque",
+          "Tallinn"
+        ],
+        "d": 1
+      },
+      {
+        "q": "Qual rio nasce nos Alpes suíços, atravessa a Europa Ocidental e deságua no Mar do Norte, perto de Roterdã?",
+        "a": "Rio Reno",
+        "w": [
+          "Rio Danúbio",
+          "Rio Elba",
+          "Rio Sena"
+        ],
+        "d": 3
       }
     ],
     "ciencias": [
@@ -1114,6 +1154,26 @@
           "Próton",
           "Nêutron",
           "Fóton"
+        ],
+        "d": 2
+      },
+      {
+        "q": "Qual é a unidade básica estrutural e funcional de todos os seres vivos conhecidos?",
+        "a": "A célula",
+        "w": [
+          "O átomo",
+          "O tecido",
+          "O gene"
+        ],
+        "d": 1
+      },
+      {
+        "q": "Qual metal, combinado com pequenas quantidades de carbono, forma a liga conhecida como aço?",
+        "a": "Ferro",
+        "w": [
+          "Cobre",
+          "Alumínio",
+          "Zinco"
         ],
         "d": 2
       }
@@ -1488,6 +1548,26 @@
           "Dominó"
         ],
         "d": 1
+      },
+      {
+        "q": "Em qual esporte são disputadas as provas de florete, espada e sabre?",
+        "a": "Esgrima",
+        "w": [
+          "Tiro com arco",
+          "Pentatlo moderno",
+          "Luta greco-romana"
+        ],
+        "d": 2
+      },
+      {
+        "q": "Uma partida oficial de handebol é dividida em quantos tempos de 30 minutos?",
+        "a": "2 tempos",
+        "w": [
+          "3 tempos",
+          "4 tempos",
+          "1 tempo único"
+        ],
+        "d": 1
       }
     ],
     "cinema": [
@@ -1860,6 +1940,26 @@
           "Glauber Rocha"
         ],
         "d": 3
+      },
+      {
+        "q": "Qual animação de 2001 apresenta Mike e Sulley, monstros que trabalham gerando energia com sustos em crianças?",
+        "a": "Monstros S.A.",
+        "w": [
+          "Os Incríveis",
+          "Procurando Nemo",
+          "Vida de Inseto"
+        ],
+        "d": 1
+      },
+      {
+        "q": "Quem dirigiu o filme 'O Senhor dos Anéis: A Sociedade do Anel', lançado em 2001?",
+        "a": "Peter Jackson",
+        "w": [
+          "Steven Spielberg",
+          "Ridley Scott",
+          "James Cameron"
+        ],
+        "d": 2
       }
     ]
   },
@@ -2286,6 +2386,26 @@
         "15",
         "19",
         "14"
+      ],
+      "d": 2
+    },
+    {
+      "q": "Complete a sequência: 2, 3, 5, 9, 17, 33, ? (as diferenças dobram a cada passo)",
+      "a": "65",
+      "w": [
+        "49",
+        "50",
+        "64"
+      ],
+      "d": 2
+    },
+    {
+      "q": "Qual é o intruso do grupo: quadrado, retângulo, triângulo e cubo?",
+      "a": "Cubo, pois é a única figura tridimensional",
+      "w": [
+        "Quadrado, pois tem quatro lados iguais",
+        "Triângulo, pois tem apenas três lados",
+        "Retângulo, pois seus lados são diferentes"
       ],
       "d": 2
     }
